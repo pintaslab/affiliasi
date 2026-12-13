@@ -1,8 +1,8 @@
 /* Skrip tracking affiliate untuk website TOKO Anda.
    1) Pasang di semua halaman toko:
-        <script src="https://affiliate.pintaslab.my.id/track.js"></script>
+        <script src="https://pintaslab.my.id/track.js"></script>
    2) Di halaman "pembayaran berhasil" panggil:
-        <script>AffTrack.conversion("NO-ORDER", 150000);</script>
+        <script>AffTrack.conversion("NO-ORDER", 150000, "KODEPRODUK");</script>  (kode produk opsional)
    Skrip ini membaca URL Apps Script dari config.js di folder yang sama. */
 (function () {
   var me = document.currentScript, base = me ? me.src.replace(/[^\/]*(\?.*)?$/, '') : '';
@@ -35,9 +35,9 @@
 
   window.AffTrack = {
     get: load,
-    conversion: function (orderId, nilai) {
+    conversion: function (orderId, nilai, produk) {
       var d = load(); if (!d) return null;
-      var p = { order_id: String(orderId), nilai: Number(nilai) || 0, ref: d.ref, klik: d.klik };
+      var p = { order_id: String(orderId), nilai: Number(nilai) || 0, ref: d.ref, klik: d.klik, produk: produk || '' };
       if (API) send(p); else queue.push(p);
       return d.ref;
     }

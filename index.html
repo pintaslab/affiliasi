@@ -173,6 +173,113 @@ tr.off td{opacity:.45}
 .loading .spin{width:30px;height:30px;color:var(--acc)}
 footer{border-top:1px solid var(--line);color:var(--mut);font-size:13px;padding:20px 0;text-align:center}
 
+/* produk */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;color:var(--ink);box-shadow:0 10px 30px rgba(0,10,40,.18)}
+.pimg{height:120px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:30px;letter-spacing:1px;position:relative}
+.pimg img{width:100%;height:100%;object-fit:cover}
+.pbody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pbody b{font-size:15px}.pbody .price{color:var(--mut);font-size:14px}
+.pkom{align-self:flex-start;background:#fff1e8;color:#b4470f;font-weight:700;font-size:12.5px;padding:4px 10px;border-radius:20px}
+.pdesc{color:var(--mut);font-size:13px;margin:0}
+.pact{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.pmeta{font-size:12px;color:var(--mut)}
+.pthumb{width:44px;height:44px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px;flex:none;overflow:hidden}
+.pthumb img{width:100%;height:100%;object-fit:cover}
+.prow{display:flex;gap:10px;align-items:center}
+.hl{outline:3px solid #ff7a2f;outline-offset:2px}
+/* menu HP */
+.burger{display:none;width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;cursor:pointer;place-items:center;margin-left:4px;padding:0}
+.burger svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+@media(max-width:640px){
+  .burger{display:inline-grid}
+  nav{position:static}
+  nav a:not(.chatwa){display:none}
+  nav.open a:not(.chatwa){display:block;position:relative}
+  nav.open{position:absolute;top:62px;left:0;right:0;flex-direction:column;align-items:stretch;background:#07102a;padding:10px 18px 16px;border-bottom:1px solid rgba(120,170,255,.2);gap:4px}
+  nav.open .chatwa{display:none}nav.open .burger{position:absolute;top:-51px;right:18px}
+  nav.open a.btn{color:#fff;text-align:center}
+}
+/* tombol chat admin di header */
+.chatwa{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#1fae54;color:#fff;margin-left:4px;flex:none;box-shadow:0 0 0 3px rgba(31,174,84,.22);transition:transform .15s}
+.chatwa:hover{background:#178f45;transform:translateY(-1px)}
+.chatwa svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* harga, promo, flash sale, varian */
+.hrg{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.hrg .mulai{font-size:12px;color:var(--mut)}
+.hrg .jual{color:var(--acc-d);font-weight:800;font-size:16px}
+.hrg .jual.fl{color:#e0321b}
+.hrg s{color:#98a2b3;font-size:13px}
+.hrg .disk{background:#ffe4dc;color:#c2310f;font-weight:800;font-size:11.5px;padding:2px 7px;border-radius:6px}
+.bigprice .hrg .jual{font-size:32px}.bigprice .hrg s{font-size:18px}.bigprice .hrg .disk{font-size:14px;padding:3px 9px}
+.ribbon{position:absolute;top:10px;left:10px;font-size:11.5px;font-weight:800;letter-spacing:.4px;padding:4px 9px;border-radius:7px;color:#fff;background:#e0321b;box-shadow:0 4px 12px rgba(224,50,27,.35)}
+.ribbon.promo{background:#ff7a2f}.ribbon.soon{background:#6d4aff}
+.fstrip{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 12px;font-size:12.5px;font-weight:700;color:#fff;background:linear-gradient(90deg,#e0321b,#ff7a2f)}
+.fstrip.soon{background:linear-gradient(90deg,#4b2fd1,#6d4aff)}
+.fstrip span{white-space:nowrap}.fstrip b{white-space:nowrap;font-family:ui-monospace,Menlo,monospace;font-size:13px;letter-spacing:.5px}
+.fbanner{border-radius:16px;padding:14px 16px;color:#fff;background:linear-gradient(110deg,#c81e1e,#ff7a2f);margin:0 0 16px;box-shadow:0 10px 26px rgba(224,50,27,.3)}
+.fbanner.soon{background:linear-gradient(110deg,#3a23b5,#6d4aff);box-shadow:0 10px 26px rgba(80,50,220,.3)}
+.fbanner .t{font-weight:800;font-size:15px;letter-spacing:.3px;display:flex;align-items:center;gap:8px}
+.fbanner .s{font-size:12.5px;opacity:.9;margin:2px 0 8px}
+.cdbox{display:flex;gap:6px;align-items:center}
+.cdbox span{display:grid;place-items:center;min-width:46px;padding:6px 4px;border-radius:9px;background:rgba(0,0,0,.25);font-family:ui-monospace,Menlo,monospace;font-weight:800;font-size:20px;line-height:1}
+.cdbox span small{display:block;font-family:inherit;font-size:9.5px;font-weight:600;opacity:.85;margin-top:3px;letter-spacing:.3px}
+.cdbox i{font-style:normal;font-weight:800;opacity:.8}
+.fsec{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px 20px;border-radius:18px;margin:0 0 18px;color:#fff;background:linear-gradient(110deg,#c81e1e,#ff7a2f);box-shadow:0 14px 34px rgba(224,50,27,.3)}
+.fsec h2{color:#fff;margin:0;font-size:22px}.fsec p{margin:2px 0 0;opacity:.9;font-size:14px}
+.vpills{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.vpill{border:2px solid var(--line);background:#fff;border-radius:12px;padding:9px 12px;cursor:pointer;text-align:left;min-width:130px;font:inherit;color:var(--ink)}
+.vpill b{display:block;font-size:14px}.vpill .hrg .jual{font-size:14px}
+.vpill.on{border-color:var(--acc);background:var(--acc-l);box-shadow:0 0 0 3px #bcd5fb}
+.vlbl{font-size:13px;font-weight:700;color:var(--ink);margin-top:14px}
+.vedit{width:100%;border-collapse:collapse;margin:4px 0 8px}.vedit td{padding:4px 4px;border:0}.vedit input{margin:0;padding:8px 9px}
+.vedit th{padding:4px;font-size:11px}.vedit .x{background:none;border:0;color:var(--red);font-size:18px;cursor:pointer}
+.fsbox{border:1px dashed #f3b8a3;background:#fff8f4;border-radius:12px;padding:12px 14px 2px;margin-bottom:14px}
+.fsbox .lbl{color:#c2310f}
+/* toko / pembeli */
+textarea{display:block;width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:11px;margin-top:6px;background:#fff;font:inherit;font-weight:400;resize:vertical;min-height:84px}
+textarea:focus{outline:3px solid #bcd5fb;border-color:var(--acc)}
+.store-hero{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;padding:34px 36px;border-radius:24px;margin-bottom:22px;color:#fff;
+  background:radial-gradient(circle at 85% 30%,#1b3f86 0,#0b1736 60%);border:1px solid rgba(110,170,255,.25)}
+.store-hero h1{color:#fff;font-size:34px}.store-hero p{color:#b8c5e3;margin:8px 0 0;max-width:560px}
+.store-hero img{width:120px;height:120px;border-radius:28px;filter:drop-shadow(0 0 26px rgba(56,150,255,.45))}
+.refnote{display:inline-flex;gap:8px;align-items:center;background:rgba(255,122,47,.14);color:#ffb27f;border:1px solid rgba(255,122,47,.35);padding:6px 12px;border-radius:20px;font-size:13px;margin-top:14px}
+.back{display:inline-block;color:#a9c4ff;text-decoration:none;margin-bottom:14px;font-weight:600}
+.pdetail{display:grid;grid-template-columns:1fr 1fr;gap:0;padding:0;overflow:hidden}
+.pdetail .pimg{height:100%;min-height:340px;font-size:64px}
+.pdetail .pinfo{padding:30px}
+.card .sub{color:var(--mut)}
+.bigprice{font-size:30px;font-weight:800;color:var(--acc-d);margin:6px 0 14px}
+.steps3{display:grid;gap:10px;margin:18px 0 22px}
+.steps3 div{display:flex;gap:12px;align-items:center;font-size:14px;color:var(--mut)}
+.steps3 i{width:28px;height:28px;border-radius:50%;background:var(--acc-l);color:var(--acc-d);display:grid;place-items:center;font-style:normal;font-weight:800;flex:none}
+.checkout{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;align-items:start}
+.ringkas .row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.ringkas .tot{font-size:20px;font-weight:800;color:var(--ink);border:0;padding-top:14px}
+.qty{display:flex;align-items:center;gap:6px;margin-top:6px}.qty input{width:70px;text-align:center;margin:0}.qty button{width:40px;height:42px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:20px;cursor:pointer}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.thanks{max-width:640px;margin:0 auto;text-align:center}
+.thanks .ok{width:74px;height:74px;border-radius:50%;background:#dcfce7;color:#16a34a;display:grid;place-items:center;font-size:38px;margin:0 auto 12px}
+.orderno{font-family:ui-monospace,Menlo,monospace;font-size:26px;font-weight:800;letter-spacing:1.5px;color:var(--acc-d)}
+.paybox{background:#f5f8ff;border:1px solid #d9e6ff;border-radius:16px;padding:20px 18px;text-align:center;font-size:14px;margin:18px 0}
+.paybox h3{margin:0 0 6px;font-size:16px}
+.paybox .pinfo{white-space:pre-wrap;color:var(--mut);margin:0 auto 14px;max-width:460px;line-height:1.6}
+.rekrows{margin-top:4px}
+.rekrow{padding:10px 0;line-height:1.5}
+.rekrow + .rekrow{border-top:1px dashed #cdddf8}
+.rekrow .bank{font-weight:800;color:var(--ink)}
+.rekrow .no{font-family:ui-monospace,Menlo,monospace;font-size:18px;font-weight:700;letter-spacing:1px;color:var(--acc-d)}
+.rekrow .an{font-size:13px;color:var(--mut)}.rekrow .ket{font-size:12px;color:#b4470f}
+.copyline{display:inline-flex;align-items:center;gap:6px}
+.copyico{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--acc-d);padding:0;flex:none}
+.copyico:hover{background:var(--acc-l)}.copyico svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2}
+.copyico.done{color:#16a34a;border-color:#86efac}
+.ringkas .kode{color:#b4470f}
+.ringkas .bayar{font-size:22px;font-weight:800;color:var(--acc-d);border:0;padding-top:14px;align-items:center}
+.btn.wa{background:#1fae54}.btn.wa:hover{background:#178f45}
+.st-baru{background:#fef3c7;color:#92400e}.st-lunas{background:#dcfce7;color:#166534}.st-batal{background:#fee2e2;color:#991b1b}
+@media(max-width:480px){.ringkas .bayar{font-size:17px}.ringkas .bayar>span{white-space:nowrap}}
+@media(max-width:820px){.pdetail,.checkout{grid-template-columns:1fr}.pdetail .pimg{min-height:200px}.store-hero{grid-template-columns:1fr;padding:26px 22px}.store-hero img{display:none}}
 /* ===== Tema teknologi automasi (PINTASLAB) ===== */
 body{background:#0a1533;color:var(--ink)}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
@@ -221,6 +328,8 @@ footer{border-top:1px solid rgba(120,170,255,.15);color:#8fa3cf}
   h1{font-size:24px}
   nav a{padding:7px 8px}
 }
+@media(max-width:440px){nav{gap:2px}nav a{padding:6px 7px;font-size:13px;white-space:nowrap}.chatwa{width:36px;height:36px;margin-left:2px}.brand{gap:8px;font-size:15px}.brand .logo{width:32px;height:32px}.brand small{font-size:10px}}
+@media(max-width:380px){nav a{padding:5px 5px;font-size:12px}.chatwa{width:34px;height:34px}.brand{font-size:14px;gap:6px}.brand .logo{width:28px;height:28px}}
 @media(max-width:420px){.otp{gap:5px}.otp input{height:52px;font-size:22px}.brand span{max-width:150px;overflow:hidden;text-overflow:ellipsis}}
 </style>
 </head>
@@ -230,7 +339,7 @@ footer{border-top:1px solid rgba(120,170,255,.15);color:#8fa3cf}
   <div class="acts">
     <button data-demo="budi@demo.id">👤 Lihat sebagai Affiliate</button>
     <button data-demo="admin@demo.id">🛠️ Lihat sebagai Admin</button>
-    <button data-demo="toko">🛍️ Toko contoh</button>
+    <button data-demo="toko">🛍️ Toko (pembeli)</button>
     <button data-demo="reset">↺ Reset data</button>
   </div>
 </div></div>
@@ -257,6 +366,18 @@ var DEFAULT_INFO = [
   [3, 'Jika pembeli mengklik beberapa link', '{atribusi}', 'ya'],
   [4, 'Pencairan komisi', 'Komisi yang sudah disetujui dibayarkan setiap tanggal 5 ke rekening/e-wallet Anda, minimal Rp50.000.', 'ya'],
   [5, 'Yang tidak mendapat komisi', 'Pesanan yang dibatalkan, dikembalikan, atau dibeli lewat link sendiri tidak mendapat komisi.', 'ya']
+];
+var DEFAULT_REKENING = [
+  // [urutan, bank / e-wallet, nomor, atas nama, keterangan, tampil]
+  [1, 'BCA', '1234567890', 'PINTASLAB', 'Contoh, ganti dengan rekening Anda', 'tidak'],
+  [2, 'DANA', '081234567890', 'PINTASLAB', 'Contoh e-wallet', 'tidak']
+];
+var DEFAULT_PRODUK = [
+  // [kode, nama, link, harga, komisi, gambar, deskripsi, tampil, urutan]
+  ['CHATBOT', 'Chatbot WhatsApp AI', '/produk/chatbot-whatsapp', 450000, '20%', '', 'Balas chat pelanggan otomatis 24 jam dengan AI.', 'tidak', 1],
+  ['SHEET', 'Automasi Google Sheet', '/produk/automasi-google-sheet', 250000, '', '', 'Laporan, rekap, dan notifikasi otomatis dari Google Sheet.', 'tidak', 2],
+  ['INTEGRASI', 'Integrasi Toko Online', '/produk/integrasi-toko-online', 750000, '100000', '', 'Hubungkan toko online, pembayaran, dan pengiriman jadi satu alur.', 'tidak', 3],
+  ['KELAS', 'Kelas Automasi Pemula', '/produk/kelas-automasi', 150000, '', '', 'Belajar membuat automasi sendiri tanpa coding.', 'tidak', 4]
 ];
 function createCore(db, env) {
   var KODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -341,6 +462,99 @@ function createCore(db, env) {
     return out;
   }
   function byTimeDesc(a, b) { return num(b.waktu) - num(a.waktu); }
+  // ---------------------------------------------------------- Produk
+  function isTampil(v) { return !/^(tidak|no|n|0|false|sembunyi)$/i.test(String(v == null ? '' : v).trim()); }
+  function semuaProduk() {
+    return db.all('produk').filter(function (r) { return String(r.id || '').trim() && String(r.nama || '').trim(); }).map(function (r) {
+      return { id: up(r.id), nama: String(r.nama).trim(), link: String(r.link || '').trim(), harga: num(r.harga), komisi_produk: String(r.komisi_produk == null ? '' : r.komisi_produk).trim(),
+        gambar: /^https?:\/\//i.test(String(r.gambar || '')) ? String(r.gambar).trim() : '', deskripsi: String(r.deskripsi || '').trim(), tampil: isTampil(r.tampil), urutan: num(r.urutan),
+        harga_promo: num(r.harga_promo), harga_flash: num(r.harga_flash), flash_mulai: num(r.flash_mulai), flash_akhir: num(r.flash_akhir) };
+    }).sort(function (a, b) { return a.urutan - b.urutan || (a.nama < b.nama ? -1 : 1); });
+  }
+  // ---------------------------------------------------------- Varian, harga promo & flash sale
+  function semuaVarian(produkId) {
+    return db.all('varian').filter(function (r) { return up(r.produk) === up(produkId) && String(r.nama || '').trim(); }).map(function (r) {
+      return { id: up(r.id), produk: up(r.produk), nama: String(r.nama).trim(), harga: num(r.harga), harga_promo: num(r.harga_promo), harga_flash: num(r.harga_flash), tampil: isTampil(r.tampil), urutan: num(r.urutan) };
+    }).sort(function (a, b) { return a.urutan - b.urutan; });
+  }
+  function varianTampil(produkId) { return semuaVarian(produkId).filter(function (v) { return v.tampil; }); }
+  // status flash sale produk: '' (tidak ada), 'segera', 'aktif', 'selesai'
+  function statusFlash(pr) {
+    if (!pr.flash_akhir) return '';
+    var adaHarga = pr.harga_flash > 0 || varianTampil(pr.id).some(function (v) { return v.harga_flash > 0; });
+    if (!adaHarga) return '';
+    var now = env.now();
+    if (pr.flash_mulai && now < pr.flash_mulai) return 'segera';
+    return now <= pr.flash_akhir ? 'aktif' : 'selesai';
+  }
+  // harga yang berlaku saat ini: flash sale (jika aktif) > harga promo > harga normal
+  function hargaEfektif(pr, v, status) {
+    var src = v || pr, asli = num(src.harga);
+    if ((status || statusFlash(pr)) === 'aktif' && src.harga_flash > 0 && src.harga_flash < asli) return { harga: src.harga_flash, coret: asli, tipe: 'flash' };
+    if (src.harga_promo > 0 && src.harga_promo < asli) return { harga: src.harga_promo, coret: asli, tipe: 'promo' };
+    return { harga: asli, coret: 0, tipe: '' };
+  }
+  function infoHarga(pr) {
+    var st = statusFlash(pr), vars = varianTampil(pr.id);
+    var opsi = (vars.length ? vars : [null]).map(function (v) {
+      var h = hargaEfektif(pr, v, st);
+      return v ? { id: v.id, nama: v.nama, harga: v.harga, harga_jual: h.harga, harga_coret: h.coret, tipe: h.tipe, harga_flash: v.harga_flash }
+               : { id: '', nama: '', harga: pr.harga, harga_jual: h.harga, harga_coret: h.coret, tipe: h.tipe, harga_flash: pr.harga_flash };
+    });
+    var murah = opsi.slice().sort(function (a, b) { return a.harga_jual - b.harga_jual; })[0];
+    return {
+      harga_jual: murah.harga_jual, harga_coret: murah.harga_coret, tipe: murah.tipe, mulai_dari: vars.length > 1,
+      varian: vars.length ? opsi : [],
+      flash: st === 'aktif' || st === 'segera' ? { status: st, mulai: pr.flash_mulai, akhir: pr.flash_akhir, harga_mulai: Math.min.apply(null, opsi.map(function (o) { return o.harga_flash > 0 ? o.harga_flash : Infinity; })) } : null
+    };
+  }
+  function produkBy(id) { id = up(id); if (!id) return null; return semuaProduk().filter(function (x) { return x.id === id; })[0] || null; }
+  // "15%" = persen dari nilai penjualan, "50000" / "Rp50.000" = nominal rupiah per penjualan, kosong = komisi affiliate/default
+  function parseKomisi(t) {
+    t = String(t == null ? '' : t).trim(); if (!t) return null;
+    if (/%\s*$/.test(t)) { var p = Number(t.replace(/[%\s]/g, '').replace(',', '.')); return isFinite(p) && p >= 0 ? { tipe: 'persen', nilai: Math.min(100, p) } : null; }
+    var n = Number(t.replace(/^rp\.?\s*/i, '').replace(/[.\s]/g, '').replace(',', '.')); return isFinite(n) && n >= 0 ? { tipe: 'rp', nilai: n } : null;
+  }
+  function hitungKomisi(aff, pr, nilai) {
+    var k = pr ? parseKomisi(pr.komisi_produk) : null;
+    if (k && k.tipe === 'rp') return k.nilai;
+    return Math.round(nilai * (k ? k.nilai : rateFor(aff))) / 100;
+  }
+  function labelKomisi(aff, pr) {
+    var k = parseKomisi(pr.komisi_produk);
+    var rp = hitungKomisi(aff, pr, infoHarga(pr).harga_jual);
+    return { komisi_rp: rp, komisi_label: k && k.tipe === 'rp' ? 'Rp' + Math.round(k.nilai).toLocaleString('id-ID') + ' per penjualan' : (k ? k.nilai : rateFor(aff)).toLocaleString('id-ID') + '% per penjualan' };
+  }
+  // ---------------------------------------------------------- Toko bawaan (halaman pembeli di web ini)
+  function tokoBawaan() { return S('toko_bawaan') !== '0'; }
+  function webBase(clientBase) {
+    var w = S('web_url') || String(clientBase || '');
+    return w.replace(/#.*$/, '').replace(/\?.*$/, '');
+  }
+  // Daftar rekening pembayaran dari tab "Rekening" (bisa lebih dari satu)
+  function daftarRekening() {
+    return db.all('rekening').filter(function (r) { return String(r.bank || '').trim() && String(r.nomor || '').trim() && isTampil(r.tampil); })
+      .sort(function (a, b) { return num(a.urutan) - num(b.urutan); })
+      .map(function (r) { return { bank: String(r.bank).trim(), nomor: String(r.nomor).trim(), atas_nama: String(r.atas_nama || '').trim(), keterangan: String(r.keterangan || '').trim() }; });
+  }
+  function infoToko() {
+    return { toko_bawaan: tokoBawaan(), wa_admin: S('wa_admin').replace(/\D/g, '').replace(/^0/, '62'), info_pembayaran: S('info_pembayaran'), rekening: daftarRekening() };
+  }
+  function produkUrl(pr) {
+    if (/^https?:\/\//i.test(pr.link)) return pr.link;
+    return buildTarget(S('target_url'), /^\/(?!\/)/.test(pr.link) ? pr.link : '', {});
+  }
+  function produkPublik(aff) {
+    return semuaProduk().filter(function (x) { return x.tampil; }).map(function (x) {
+      var l = labelKomisi(aff, x);
+      return Object.assign({ id: x.id, nama: x.nama, harga: x.harga, gambar: x.gambar, deskripsi: x.deskripsi, komisi_rp: l.komisi_rp, komisi_label: l.komisi_label }, infoHarga(x));
+    });
+  }
+  function publikPesanan(x) {
+    return { id: x.id, waktu: x.waktu, produk: x.produk, nama_produk: x.nama_produk, harga: num(x.harga), jumlah: num(x.jumlah), total: num(x.total),
+      kode_unik: num(x.kode_unik), total_bayar: num(x.total_bayar) || num(x.total),
+      nama: String(x.nama || '').split(' ')[0], status: x.status, toko: infoToko(), site_name: S('site_name') };
+  }
   function modeAtribusi() { return S('atribusi') === 'pertama' ? 'pertama' : 'terakhir'; }
   function teksAtribusi() {
     return modeAtribusi() === 'pertama'
@@ -360,7 +574,7 @@ function createCore(db, env) {
       });
   }
   function publicSettings() {
-    return { site_name: S('site_name'), komisi: num(S('komisi')), cookie_days: num(S('cookie_days')) || 30, target_url: S('target_url'), web_url: S('web_url'), atribusi: modeAtribusi(), info: infoKomisi() };
+    return { site_name: S('site_name'), komisi: num(S('komisi')), cookie_days: num(S('cookie_days')) || 30, target_url: S('target_url'), web_url: S('web_url'), atribusi: modeAtribusi(), info: infoKomisi(), produk: produkPublik(null), toko: infoToko(), now: env.now() };
   }
 
   // ------------------------------------------------------------ Penjualan
@@ -396,10 +610,11 @@ function createCore(db, env) {
     }
     if ((!aff || aff.status === 'nonaktif') && p.ref) aff = affBy('kode', p.ref);
     if (!aff || aff.status === 'nonaktif') fail('Affiliate tidak ditemukan');
-    var komisi = Math.round(nilai * rateFor(aff)) / 100;
+    var pr = produkBy(p.produk);
+    var komisi = hitungKomisi(aff, pr, nilai);
     var status = kedaluwarsa ? 'ditolak' : (approved || S('auto_approve') === '1' ? 'disetujui' : 'menunggu');
-    db.insert('penjualan', { id: env.random(10, KODE_CHARS), waktu: env.now(), order_id: orderId, kode: aff.kode, nilai: nilai, komisi: komisi, status: status, sumber: source, klik_id: klikId, catatan: catatan });
-    return { kode: aff.kode, komisi: komisi, status: status, catatan: catatan };
+    db.insert('penjualan', { id: env.random(10, KODE_CHARS), waktu: env.now(), order_id: orderId, kode: aff.kode, nilai: nilai, komisi: komisi, status: status, sumber: source, klik_id: klikId, catatan: catatan, produk: pr ? pr.id : '' });
+    return { kode: aff.kode, komisi: komisi, status: status, catatan: catatan, produk: pr ? pr.nama : '' };
   }
 
   // ------------------------------------------------------------ Aksi
@@ -466,11 +681,16 @@ function createCore(db, env) {
       if (!u.aff) return out;
       var klik = db.all('klik'), jual = db.all('penjualan'), a = u.aff;
       out.settings.info = infoKomisi(rateFor(a));
+      var namaProduk = {}; semuaProduk().forEach(function (x) { namaProduk[x.id] = x.nama; });
+      var klikProduk = {}, jualProduk = {};
+      klik.forEach(function (x) { if (up(x.kode) === up(a.kode) && x.produk) klikProduk[up(x.produk)] = (klikProduk[up(x.produk)] || 0) + 1; });
+      jual.forEach(function (x) { if (up(x.kode) === up(a.kode) && x.produk && x.status !== 'ditolak') jualProduk[up(x.produk)] = (jualProduk[up(x.produk)] || 0) + 1; });
+      out.produk = produkPublik(a).map(function (x) { x.klik = klikProduk[x.id] || 0; x.terjual = jualProduk[x.id] || 0; return x; });
       out.profil = { nama: a.nama, email: a.email, wa: a.wa, kode: a.kode, komisi: rateFor(a), rekening: a.rekening, dibuat: a.dibuat };
       out.stats = statsFor(a.kode, klik, jual);
       out.grafik = series(a.kode, klik, jual, 14);
       out.penjualan = jual.filter(function (x) { return up(x.kode) === up(a.kode); }).sort(byTimeDesc).slice(0, 30)
-        .map(function (x) { return { waktu: x.waktu, order_id: x.order_id, nilai: x.nilai, komisi: x.komisi, status: x.status, catatan: x.status === 'ditolak' ? (x.catatan || '') : '' }; });
+        .map(function (x) { return { waktu: x.waktu, order_id: x.order_id, nilai: x.nilai, komisi: x.komisi, status: x.status, catatan: x.status === 'ditolak' ? (x.catatan || '') : '', produk: namaProduk[up(x.produk)] || '' }; });
       out.klik = klik.filter(function (x) { return up(x.kode) === up(a.kode); }).sort(byTimeDesc).slice(0, 15)
         .map(function (x) { return { waktu: x.waktu, sumber: x.sumber, halaman: x.halaman, perangkat: x.perangkat }; });
       return out;
@@ -490,21 +710,72 @@ function createCore(db, env) {
     trackClick: function (p) {
       var aff = affBy('kode', p.ref);
       var to = String(p.to || '');
-      if (!aff || aff.status === 'nonaktif') return { target: buildTarget(S('target_url'), to, {}) };
+      var pr = produkBy(p.produk);            // link produk: ?ref=KODE&p=KODEPRODUK
+      var base = pr ? produkUrl(pr) : S('target_url');
+      if (pr) to = '';
+      if (tokoBawaan() && (webBase(p.base) || '').match(/^https?:\/\//)) {   // pembeli diarahkan ke halaman toko di web ini
+        base = webBase(p.base) + (pr ? '#/produk/' + pr.id : '#/toko'); to = '';
+      }
+      if (!aff || aff.status === 'nonaktif') return { target: buildTarget(base, to, {}) };
       var id = env.random(8, KODE_CHARS);
-      var halaman = /^\/(?!\/)/.test(to) ? to.slice(0, 200) : '/';
+      var halaman = pr ? pr.nama : (/^\/(?!\/)/.test(to) ? to.slice(0, 200) : '/');
       var sumber = String(p.sumber || '').match(/^https?:\/\/([^\/?#]+)/i);
       db.insert('klik', {
         id: id, waktu: env.now(), kode: aff.kode, sumber: sumber ? sumber[1].replace(/^www\./, '') : 'Langsung',
-        halaman: halaman, perangkat: /mobile|android|iphone|ipad/i.test(String(p.ua || '')) ? 'HP' : 'Desktop', pengunjung: clip(p.pengunjung, 40)
+        halaman: halaman, perangkat: /mobile|android|iphone|ipad/i.test(String(p.ua || '')) ? 'HP' : 'Desktop', pengunjung: clip(p.pengunjung, 40), produk: pr ? pr.id : ''
       });
-      return { target: buildTarget(S('target_url'), to, { aff_ref: aff.kode, aff_click: id }), kode: aff.kode, cookie_days: num(S('cookie_days')) || 30 };
+      return { target: buildTarget(base, to, { aff_ref: aff.kode, aff_click: id }), kode: aff.kode, cookie_days: num(S('cookie_days')) || 30 };
     },
 
     // Laporan penjualan dari toko (API key = langsung bisa disetujui, tanpa key = menunggu)
     conversion: function (p) {
       var withKey = p.api_key && String(p.api_key) === S('api_key');
       return recordConversion(p, withKey ? 'api' : 'pixel', withKey && p.approved === true);
+    },
+
+    // ---------------------------------------------------------- Pembeli: pesanan
+    buatPesanan: function (p) {
+      if (String(p.website || '')) fail('Permintaan ditolak.');              // jebakan bot (kolom tersembunyi)
+      var pr = produkBy(p.produk);
+      if (!pr || !pr.tampil) fail('Produk tidak tersedia.');
+      var nama = clip(p.nama, 80), wa = String(p.wa || '').replace(/[^\d+]/g, '').slice(0, 20), email = normEmail(p.email);
+      if (nama.length < 2) fail('Nama wajib diisi.');
+      if (wa.replace(/\D/g, '').length < 9) fail('Nomor WhatsApp tidak valid.');
+      if (email && !validEmail(email)) fail('Format email tidak valid.');
+      var jumlah = Math.min(99, Math.max(1, Math.floor(num(p.jumlah) || 1)));
+      var vars = varianTampil(pr.id), vr = null;
+      if (vars.length) { vr = vars.filter(function (v) { return v.id === up(p.varian); })[0]; if (!vr) fail('Pilih varian produk terlebih dahulu.'); }
+      var hj = hargaEfektif(pr, vr);
+      var total = hj.harga * jumlah;
+      // affiliate: dari link (klik) atau kode referral yang diketik pembeli
+      var ref = up(p.ref), aff = ref ? affBy('kode', ref) : null;
+      if (ref && (!aff || aff.status === 'nonaktif') && !p.klik) fail('Kode referral ' + ref + ' tidak ditemukan.');
+      var d = new Date(env.now() + 7 * 3600e3).toISOString();
+      var id;
+      do { id = 'PL-' + d.slice(2, 4) + d.slice(5, 7) + d.slice(8, 10) + '-' + env.random(5, KODE_CHARS); }
+      while (db.all('pesanan').some(function (x) { return String(x.id) === id; }));
+      var komisi = null, kodeAff = '';
+      if (ref || p.klik) {
+        try { var r = recordConversion({ order_id: id, nilai: total, ref: ref, klik: p.klik, produk: pr.id }, 'toko', false); kodeAff = r.kode; komisi = r; }
+        catch (e) { /* tanpa affiliate tetap bisa memesan */ }
+      }
+      // Kode unik 3 angka (100–999) ditambahkan ke total agar transfer mudah dicocokkan
+      var kodeUnik = 0;
+      if (S('kode_unik') !== '0') {
+        var aktifBayar = {}; db.all('pesanan').forEach(function (o) { if (o.status === 'baru') aktifBayar[num(o.total_bayar)] = 1; });
+        for (var t = 0; t < 30; t++) { kodeUnik = Number(env.random(1, '123456789') + env.random(2, '0123456789')); if (!aktifBayar[total + kodeUnik]) break; }
+      }
+      var row = { id: id, waktu: env.now(), produk: pr.id, nama_produk: pr.nama + (vr ? ' — ' + vr.nama : ''), varian: vr ? vr.nama : '', harga: hj.harga, jumlah: jumlah, total: total, nama: nama, wa: wa, email: email,
+        catatan: clip(p.catatan, 300), kode_affiliate: kodeAff, status: 'baru', kode_unik: kodeUnik, total_bayar: total + kodeUnik };
+      db.insert('pesanan', row);
+      if (env.notifPesanan) { try { env.notifPesanan(row, adminEmails(), S('site_name')); } catch (e) {} }
+      return { pesanan: publikPesanan(row), affiliate: kodeAff };
+    },
+    cekPesanan: function (p) {
+      var id = up(p.id);
+      var x = db.all('pesanan').filter(function (o) { return up(o.id) === id; })[0];
+      if (!x) fail('Pesanan ' + id + ' tidak ditemukan. Periksa kembali nomor pesanan Anda.');
+      return { pesanan: publikPesanan(x) };
     },
 
     // ---------------------------------------------------------- Admin
@@ -515,14 +786,25 @@ function createCore(db, env) {
         var st = statsFor(a.kode, klik, jual);
         return { id: a.id, nama: a.nama, email: a.email, wa: a.wa, kode: a.kode, komisi: a.komisi === '' || a.komisi == null ? '' : num(a.komisi), komisi_efektif: rateFor(a), status: a.status, rekening: a.rekening, dibuat: a.dibuat, stats: st };
       }).sort(function (x, y) { return y.stats.omzet - x.stats.omzet || y.stats.klik - x.stats.klik; });
-      var total = { affiliate: affs.length, aktif: affs.filter(function (a) { return a.status !== 'nonaktif'; }).length, klik: klik.length, penjualan: 0, omzet: 0, menunggu: 0, disetujui: 0, dibayar: 0 };
+      var pesananAll = db.all('pesanan').sort(byTimeDesc).slice(0, 300).map(function (x) {
+        return { id: x.id, waktu: x.waktu, produk: x.produk, nama_produk: x.nama_produk, harga: num(x.harga), jumlah: num(x.jumlah), total: num(x.total), kode_unik: num(x.kode_unik), total_bayar: num(x.total_bayar) || num(x.total), nama: x.nama, wa: x.wa, email: x.email, catatan: x.catatan, kode_affiliate: x.kode_affiliate, status: x.status };
+      });
+      var total = { pesanan_baru: pesananAll.filter(function (x) { return x.status === 'baru'; }).length, affiliate: affs.length, aktif: affs.filter(function (a) { return a.status !== 'nonaktif'; }).length, klik: klik.length, penjualan: 0, omzet: 0, menunggu: 0, disetujui: 0, dibayar: 0 };
       affs.forEach(function (a) { ['penjualan', 'omzet', 'menunggu', 'disetujui', 'dibayar'].forEach(function (k) { total[k] += a.stats[k]; }); });
       var namaByKode = {}; affs.forEach(function (a) { namaByKode[up(a.kode)] = a.nama; });
+      var produkAdmin = semuaProduk().map(function (x) {
+        var st = { klik: 0, terjual: 0, omzet: 0 };
+        klik.forEach(function (k) { if (up(k.produk) === x.id) st.klik++; });
+        jual.forEach(function (j) { if (up(j.produk) === x.id && j.status !== 'ditolak') { st.terjual++; st.omzet += num(j.nilai); } });
+        var l = labelKomisi(null, x);
+        return Object.assign(x, infoHarga(x), { harga: x.harga, varian_semua: semuaVarian(x.id), status_flash: statusFlash(x), komisi_label: x.komisi_produk ? l.komisi_label : 'ikut komisi affiliate', komisi_rp: l.komisi_rp, url: produkUrl(x), stats: st });
+      });
+      var namaProdukA = {}; produkAdmin.forEach(function (x) { namaProdukA[x.id] = x.nama; });
       var penjualan = jual.slice().sort(function (a, b) { return (a.status === 'menunggu' ? 0 : 1) - (b.status === 'menunggu' ? 0 : 1) || byTimeDesc(a, b); }).slice(0, 200)
-        .map(function (x) { return { id: x.id, waktu: x.waktu, order_id: x.order_id, kode: x.kode, nama: namaByKode[up(x.kode)] || '-', nilai: num(x.nilai), komisi: num(x.komisi), status: x.status, sumber: x.sumber, catatan: x.catatan || '' }; });
+        .map(function (x) { return { id: x.id, waktu: x.waktu, order_id: x.order_id, kode: x.kode, nama: namaByKode[up(x.kode)] || '-', nilai: num(x.nilai), komisi: num(x.komisi), status: x.status, sumber: x.sumber, catatan: x.catatan || '', produk: namaProdukA[up(x.produk)] || '' }; });
       return {
-        total: total, affiliate: affs, penjualan: penjualan, grafik: series(null, klik, jual, 14),
-        settings: { site_name: S('site_name'), target_url: S('target_url'), komisi: num(S('komisi')), cookie_days: num(S('cookie_days')), auto_approve: S('auto_approve') === '1', atribusi: modeAtribusi(), info: infoKomisi(), admin_emails: S('admin_emails'), api_key: S('api_key'), web_url: S('web_url') }
+        total: total, affiliate: affs, penjualan: penjualan, produk: produkAdmin, pesanan: pesananAll, grafik: series(null, klik, jual, 14),
+        settings: { kode_unik: S('kode_unik') !== '0', rekening: daftarRekening(), toko_bawaan: tokoBawaan(), wa_admin: S('wa_admin'), info_pembayaran: S('info_pembayaran'), site_name: S('site_name'), target_url: S('target_url'), komisi: num(S('komisi')), cookie_days: num(S('cookie_days')), auto_approve: S('auto_approve') === '1', atribusi: modeAtribusi(), info: infoKomisi(), email_pengirim: S('email_pengirim'), email_balasan: S('email_balasan'), email_giliran: S('email_giliran') === '1', alias_gmail: env.daftarAlias ? env.daftarAlias() : [], admin_emails: S('admin_emails'), api_key: S('api_key'), web_url: S('web_url') }
       };
     },
 
@@ -554,8 +836,56 @@ function createCore(db, env) {
           db.all('penjualan').forEach(function (x) { if (up(x.kode) === up(a.kode) && x.status === 'disetujui') { db.update('penjualan', x.id, { status: 'dibayar' }); c++; total += num(x.komisi); } });
           return { pesan: c + ' komisi ' + a.nama + ' (total Rp' + Math.round(total).toLocaleString('id-ID') + ') ditandai sudah dibayar.' };
         case 'manual':
-          var r = recordConversion({ order_id: p.order_id, nilai: p.nilai, ref: p.ref }, 'manual', true);
-          return { pesan: 'Penjualan dicatat untuk ' + r.kode + ' (komisi Rp' + Math.round(r.komisi).toLocaleString('id-ID') + ').' };
+          var r = recordConversion({ order_id: p.order_id, nilai: p.nilai, ref: p.ref, produk: p.produk }, 'manual', true);
+          return { pesan: 'Penjualan dicatat untuk ' + r.kode + (r.produk ? ' — ' + r.produk : '') + ' (komisi Rp' + Math.round(r.komisi).toLocaleString('id-ID') + ').' };
+        case 'produk':
+          var kodeP = up(p.id).replace(/\s+/g, '-');
+          if (!/^[A-Z0-9_-]{2,20}$/.test(kodeP)) fail('Kode produk 2–20 karakter (huruf, angka, - atau _).');
+          if (clip(p.nama, 100).length < 2) fail('Nama produk wajib diisi.');
+          var link = String(p.link || '').trim();
+          if (!/^https?:\/\/\S+$/i.test(link) && !/^\/(?!\/)\S*$/.test(link)) fail('Link produk harus diawali https:// atau / (contoh: /produk/nama).');
+          if (String(p.komisi_produk || '').trim() && !parseKomisi(p.komisi_produk)) fail('Komisi produk: isi "15%" untuk persen atau "50000" untuk rupiah, atau kosongkan.');
+          if (p.gambar && !/^https?:\/\/\S+$/i.test(String(p.gambar).trim())) fail('Link gambar harus diawali https://');
+          var dataP = { id: kodeP, nama: clip(p.nama, 100), link: link, harga: Math.max(0, num(p.harga)), komisi_produk: clip(p.komisi_produk, 20),
+            gambar: clip(p.gambar, 300), deskripsi: clip(p.deskripsi, 300), tampil: p.tampil ? 'ya' : 'tidak', urutan: num(p.urutan),
+            harga_promo: Math.max(0, num(p.harga_promo)) || '', harga_flash: Math.max(0, num(p.harga_flash)) || '', flash_mulai: num(p.flash_mulai) || '', flash_akhir: num(p.flash_akhir) || '' };
+          if (dataP.flash_akhir && dataP.flash_mulai && dataP.flash_akhir <= dataP.flash_mulai) fail('Waktu akhir flash sale harus setelah waktu mulai.');
+          if (dataP.flash_mulai && !dataP.flash_akhir) fail('Isi waktu akhir flash sale.');
+          var listV = (p.varian || []).filter(function (v) { return String(v.nama || '').trim(); });
+          listV.forEach(function (v) { if (!(num(v.harga) > 0)) fail('Harga varian "' + v.nama + '" wajib diisi.'); });
+          if (p.varian) {
+            semuaVarian(kodeP).forEach(function (v) { db.remove('varian', v.id); });
+            listV.forEach(function (v, i) {
+              db.insert('varian', { id: up(v.id) || (kodeP + '-' + env.random(3, KODE_CHARS)), produk: kodeP, nama: clip(v.nama, 60), harga: Math.max(0, num(v.harga)),
+                harga_promo: num(v.harga_promo) || '', harga_flash: num(v.harga_flash) || '', tampil: v.tampil === false ? 'tidak' : 'ya', urutan: i + 1 });
+            });
+          }
+          var adaP = db.all('produk').some(function (x) { return up(x.id) === kodeP; });
+          if (p.baru && adaP) fail('Kode produk ' + kodeP + ' sudah dipakai.');
+          if (adaP) db.update('produk', kodeP, dataP); else db.insert('produk', dataP);
+          return { pesan: 'Produk ' + dataP.nama + (adaP ? ' diperbarui.' : ' ditambahkan.') };
+        case 'pesanan':
+          var ps = db.all('pesanan').filter(function (x) { return up(x.id) === up(p.id); })[0];
+          if (!ps) fail('Pesanan tidak ditemukan');
+          if (['baru', 'lunas', 'batal'].indexOf(p.status) < 0) fail('Status tidak valid');
+          db.update('pesanan', ps.id, { status: p.status });
+          // sinkron ke komisi affiliate
+          var jp = db.all('penjualan').filter(function (x) { return String(x.order_id) === String(ps.id); })[0], info = '';
+          if (jp) {
+            if (p.status === 'lunas' && jp.status === 'menunggu') { db.update('penjualan', jp.id, { status: 'disetujui' }); info = ' Komisi ' + jp.kode + ' otomatis disetujui.'; }
+            if (p.status === 'batal' && (jp.status === 'menunggu' || jp.status === 'disetujui')) { db.update('penjualan', jp.id, { status: 'ditolak', catatan: 'Pesanan dibatalkan' }); info = ' Komisi ' + jp.kode + ' dibatalkan.'; }
+            if (p.status === 'baru' && jp.status !== 'dibayar') { db.update('penjualan', jp.id, { status: 'menunggu' }); }
+          }
+          return { pesan: 'Pesanan ' + ps.id + ' ditandai ' + { baru: 'baru', lunas: 'LUNAS', batal: 'BATAL' }[p.status] + '.' + info };
+        case 'produkTampil':
+          var pt = produkBy(p.id); if (!pt) fail('Produk tidak ditemukan');
+          db.update('produk', pt.id, { tampil: pt.tampil ? 'tidak' : 'ya' });
+          return { pesan: pt.nama + (pt.tampil ? ' disembunyikan.' : ' ditampilkan.') };
+        case 'produkHapus':
+          var ph = produkBy(p.id); if (!ph) fail('Produk tidak ditemukan');
+          db.remove('produk', ph.id);
+          semuaVarian(ph.id).forEach(function (v) { db.remove('varian', v.id); });
+          return { pesan: 'Produk ' + ph.nama + ' dihapus. Riwayat penjualannya tetap tersimpan.' };
         case 'tambah':
           var email = normEmail(p.email), kode = up(p.kode);
           if (!validEmail(email)) fail('Email tidak valid.');
@@ -567,17 +897,32 @@ function createCore(db, env) {
           db.insert('affiliate', { id: env.random(10, KODE_CHARS), nama: clip(p.nama, 80), email: email, wa: clip(p.wa, 30), kode: kode, komisi: '', status: 'aktif', rekening: '', dibuat: env.now() });
           return { pesan: 'Affiliate dibuat dengan kode ' + kode + '. Ia bisa masuk memakai email tersebut.' };
         case 'pengaturan':
-          if (!/^https?:\/\/\S+$/i.test(String(p.target_url || ''))) fail('URL toko harus diawali http:// atau https://');
+          if (!p.toko_bawaan && !/^https?:\/\/\S+$/i.test(String(p.target_url || ''))) fail('URL toko harus diawali http:// atau https://');
+          if (p.toko_bawaan != null) db.setSetting('toko_bawaan', p.toko_bawaan ? '1' : '0');
+          if (p.kode_unik != null) db.setSetting('kode_unik', p.kode_unik ? '1' : '0');
+          if (p.wa_admin != null) db.setSetting('wa_admin', String(p.wa_admin).replace(/[^\d+]/g, '').slice(0, 20));
+          if (p.info_pembayaran != null) db.setSetting('info_pembayaran', clip(p.info_pembayaran, 1000));
           var admins = String(p.admin_emails || '').toLowerCase().split(/[\s,;]+/).filter(validEmail);
           if (!admins.length) fail('Minimal satu email admin.');
           db.setSetting('site_name', clip(p.site_name, 60) || 'Program Affiliasi');
-          db.setSetting('target_url', String(p.target_url).trim());
+          if (/^https?:\/\/\S+$/i.test(String(p.target_url || ''))) db.setSetting('target_url', String(p.target_url).trim());
           db.setSetting('komisi', Math.min(100, Math.max(0, num(p.komisi))));
           db.setSetting('cookie_days', Math.min(365, Math.max(1, num(p.cookie_days) || 30)));
           db.setSetting('auto_approve', p.auto_approve ? '1' : '0');
           db.setSetting('atribusi', p.atribusi === 'pertama' ? 'pertama' : 'terakhir');
           db.setSetting('admin_emails', admins.join(', '));
           if (p.web_url != null) db.setSetting('web_url', clip(p.web_url, 200));
+          if (p.email_pengirim != null) {
+            var daftarAlias = String(p.email_pengirim).toLowerCase().split(/[\s,;]+/).filter(Boolean);
+            daftarAlias.forEach(function (a) { if (!validEmail(a)) fail('Format email pengirim tidak valid: ' + a); });
+            db.setSetting('email_pengirim', daftarAlias.join(', '));
+          }
+          if (p.email_balasan != null) {
+            var bl = normEmail(p.email_balasan);
+            if (bl && !validEmail(bl)) fail('Format email balasan tidak valid.');
+            db.setSetting('email_balasan', bl);
+          }
+          if (p.email_giliran != null) db.setSetting('email_giliran', p.email_giliran ? '1' : '0');
           return { pesan: 'Pengaturan disimpan.' };
         case 'apiKeyBaru':
           db.setSetting('api_key', env.random(32, TOKEN_CHARS));
@@ -587,7 +932,7 @@ function createCore(db, env) {
     }
   };
 
-  var WRITE = { requestOtp: 1, verifyOtp: 1, logout: 1, updateProfile: 1, trackClick: 1, conversion: 1, adminAction: 1 };
+  var WRITE = { buatPesanan: 1, requestOtp: 1, verifyOtp: 1, logout: 1, updateProfile: 1, trackClick: 1, conversion: 1, adminAction: 1 };
   return {
     isWrite: function (action) { return !!WRITE[action]; },
     handle: function (action, payload) {
@@ -650,7 +995,13 @@ function ask(judul, pesan, ok) {
     document.body.appendChild(m);
   });
 }
+var IKON_SALIN = '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>';
 function copy(text, btn) {
+  if (btn && btn.classList.contains('copyico')) {
+    var ok = function () { btn.classList.add('done'); btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 12l5 5L19 7"/></svg>'; toast('Tersalin: ' + text); setTimeout(function () { btn.classList.remove('done'); btn.innerHTML = IKON_SALIN; }, 1500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).then(ok, function () { toast('Salin manual: ' + text); });
+    return toast('Salin manual: ' + text);
+  }
   function done() { if (btn) { var t = btn.textContent; btn.textContent = 'Tersalin ✓'; setTimeout(function () { btn.textContent = t; }, 1500); } else toast('Tersalin'); }
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
   function fallback() { var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) { toast('Salin manual: ' + text); } ta.remove(); }
@@ -678,7 +1029,7 @@ function setupDemo() {
     var sumber = ['instagram.com', 'instagram.com', 'tiktok.com', 'tiktok.com', 'facebook.com', 'Langsung', 'Langsung', 'wa.me', 't.co'];
     var halaman = ['/', '/', '/produk/chatbot-whatsapp', '/produk/automasi-sheet', '/promo'];
     var harga = [150000, 250000, 450000, 750000, 350000];
-    var d = { affiliate: [], klik: [], penjualan: [], otp: [], sesi: [], info: [], settings: {} };
+    var d = { affiliate: [], klik: [], penjualan: [], otp: [], sesi: [], info: [], produk: [], pesanan: [], rekening: [], settings: {} };  /* varian diisi saat setupDemo */
     affs.forEach(function (a, ai) {
       d.affiliate.push({ id: 'A' + ai, nama: a[0], email: a[1], wa: a[2], kode: a[3], komisi: a[4], status: a[5], rekening: a[6], dibuat: now - (40 - ai * 6) * DAY });
       var rate = a[4] === '' ? 10 : a[4];
@@ -697,15 +1048,42 @@ function setupDemo() {
         }
       }
     });
+    // kaitkan data contoh dengan produk
+    var byHarga = { 150000: 'KELAS', 250000: 'SHEET', 450000: 'CHATBOT', 750000: 'INTEGRASI', 300000: 'KELAS', 500000: 'SHEET', 900000: 'CHATBOT', 1500000: 'INTEGRASI' };
+    d.penjualan.forEach(function (x) { x.produk = byHarga[x.nilai] || ''; if (x.produk === 'CHATBOT') x.komisi = Math.round(x.nilai * 20) / 100; if (x.produk === 'INTEGRASI') x.komisi = 100000; });
+    var byHal = { '/produk/chatbot-whatsapp': ['CHATBOT', 'Chatbot WhatsApp AI'], '/produk/automasi-sheet': ['SHEET', 'Automasi Google Sheet'] };
+    d.klik.forEach(function (x) { var m = byHal[x.halaman]; if (m) { x.produk = m[0]; x.halaman = m[1]; } });
     var pm = d.penjualan.filter(function (x) { return x.status === 'menunggu' && x.kode === 'ANDI4M8P'; })[0];
     if (pm) pm.catatan = 'Pembeli juga klik: SARI2026 (aturan klik terakhir)';
     d.penjualan.push({ id: 'PX', waktu: now - 2 * DAY, order_id: 'INV-24990', kode: 'BUDI7K3Q', nilai: 150000, komisi: 15000, status: 'ditolak', sumber: 'pixel', klik_id: '', catatan: 'Lewat masa berlaku link: dibeli 37 hari setelah klik (batas 30 hari)' });
-    d.settings = { site_name: 'PINTASLAB', target_url: '', komisi: '10', cookie_days: '30', auto_approve: '0', atribusi: 'terakhir', admin_emails: 'admin@demo.id', api_key: 'demo-9f3k2LmQ8xZ7', secret: 'demo', web_url: '' };
+    d.settings = { site_name: 'PINTASLAB', target_url: '', komisi: '10', cookie_days: '30', auto_approve: '0', toko_bawaan: '1', wa_admin: '628123456789', info_pembayaran: 'Transfer ke BCA 1234567890 a.n. PINTASLAB (contoh), lalu kirim bukti transfer lewat tombol WhatsApp di bawah. Pesanan diproses setelah pembayaran kami terima.', atribusi: 'terakhir', email_pengirim: 'noreply@pintaslab.my.id, otp@pintaslab.my.id', email_giliran: '0', email_balasan: 'info@pintaslab.my.id', admin_emails: 'admin@demo.id', api_key: 'demo-9f3k2LmQ8xZ7', secret: 'demo', web_url: '' };
     return d;
   }
   var data = null;
   try { data = JSON.parse(store.get('aff_demo_db') || 'null'); } catch (e) {}
   if (!data || !data.affiliate) data = seed();
+  if (!data.pesanan) data.pesanan = [];
+  if (!data.rekening || !data.rekening.length) data.rekening = [
+    { urutan: 1, bank: 'BCA', nomor: '1234567890', atas_nama: 'PINTASLAB', keterangan: '', tampil: 'ya' },
+    { urutan: 2, bank: 'Mandiri', nomor: '1370012345678', atas_nama: 'PINTASLAB', keterangan: '', tampil: 'ya' },
+    { urutan: 3, bank: 'DANA', nomor: '0812-3456-7890', atas_nama: 'PINTASLAB', keterangan: 'E-wallet', tampil: 'ya' }];
+  data.settings.info_pembayaran = 'Silakan transfer sesuai total pesanan ke salah satu rekening di bawah (data contoh), lalu kirim bukti transfer lewat tombol WhatsApp.';
+  if (!data.settings.info_pembayaran) { data.settings.toko_bawaan = '1'; data.settings.wa_admin = '628123456789'; data.settings.info_pembayaran = 'Transfer ke BCA 1234567890 a.n. PINTASLAB (contoh), lalu kirim bukti transfer lewat tombol WhatsApp di bawah. Pesanan diproses setelah pembayaran kami terima.'; }
+  if (!data.produk || !data.produk.length) data.produk = DEFAULT_PRODUK.map(function (r) { return { id: r[0], nama: r[1], link: r[2], harga: r[3], komisi_produk: r[4], gambar: r[5], deskripsi: r[6], tampil: 'ya', urutan: r[8] }; });
+  (function () {   // contoh varian, promo & flash sale (waktu flash diperbarui agar selalu bisa dilihat di pratinjau)
+    var now = Date.now(), H = 36e5;
+    if (!data.varian) {
+      data.varian = [
+        { id: 'CHATBOT-BASIC', produk: 'CHATBOT', nama: 'Basic', harga: 450000, harga_promo: 399000, harga_flash: 349000, tampil: 'ya', urutan: 1 },
+        { id: 'CHATBOT-PRO', produk: 'CHATBOT', nama: 'Pro', harga: 750000, harga_promo: '', harga_flash: 599000, tampil: 'ya', urutan: 2 },
+        { id: 'CHATBOT-BISNIS', produk: 'CHATBOT', nama: 'Bisnis', harga: 1500000, harga_promo: 1250000, harga_flash: '', tampil: 'ya', urutan: 3 }];
+    }
+    (data.produk || []).forEach(function (p) {
+      if (p.id === 'CHATBOT' && (!p.flash_akhir || p.flash_akhir < now)) { p.flash_mulai = now - 2 * H; p.flash_akhir = now + 29 * H + 17 * 6e4; }
+      if (p.id === 'SHEET' && p.harga_promo == null) p.harga_promo = 199000;
+      if (p.id === 'INTEGRASI' && (!p.flash_mulai || p.flash_mulai < now)) { p.harga_flash = 599000; p.flash_mulai = now + 5 * H + 42 * 6e4; p.flash_akhir = now + 53 * H; }
+    });
+  })();
   if (!data.info || !data.info.length) data.info = DEFAULT_INFO.map(function (r) { return { urutan: r[0], judul: r[1], isi: r[2], tampil: r[3] }; });
   if (!data.settings.atribusi) data.settings.atribusi = 'terakhir';
   data.penjualan.forEach(function (x) { if (x.catatan == null) x.catatan = ''; });
@@ -713,7 +1091,7 @@ function setupDemo() {
   function save() { store.set('aff_demo_db', JSON.stringify(data)); }
   function keyOf(t) { return t === 'pengaturan' ? 'key' : 'id'; }
   demoDB = {
-    all: function (t) { return data[t].map(function (o) { return Object.assign({}, o); }); },
+    all: function (t) { return data[t].map(function (o) { o = Object.assign({}, o); return o; }); },
     insert: function (t, o) { data[t].push(Object.assign({}, o)); save(); },
     update: function (t, id, patch) { var k = keyOf(t); var o = data[t].filter(function (x) { return String(x[k]) === String(id); })[0]; if (o) { Object.assign(o, patch); save(); } },
     remove: function (t, id) { data[t] = data[t].filter(function (x) { return String(x.id) !== String(id); }); save(); },
@@ -725,7 +1103,8 @@ function setupDemo() {
     now: function () { return Date.now(); },
     sha256: function (s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return 'demo' + (h >>> 0).toString(16); },
     random: function (n, chars) { var a = new Uint32Array(n); crypto.getRandomValues(a); var s = ''; for (var i = 0; i < n; i++) s += chars.charAt(a[i] % chars.length); return s; },
-    sendOtp: function (email, kode) { return { demoCode: kode }; }
+    sendOtp: function (email, kode) { return { demoCode: kode }; },
+    daftarAlias: function () { return ['noreply@pintaslab.my.id', 'info@pintaslab.my.id']; }
   });
   document.getElementById('demobar').classList.remove('hidden');
 }
@@ -754,23 +1133,50 @@ function go(h) { if (location.hash === '#/' + h) route(); else location.hash = '
 var settings = { site_name: 'PINTASLAB', komisi: 10, cookie_days: 30 };
 function applySettings(s) {
   if (!s) return; settings = Object.assign(settings, s);
-  document.getElementById('sitename').textContent = settings.site_name;
+  if (s.now) SELISIH_JAM = s.now - Date.now();
+  document.getElementById('sitename').textContent = settings.site_name; rataBrand();
   document.title = settings.site_name + ' · Program Affiliasi';
-  document.getElementById('foot').textContent = '© ' + new Date().getFullYear() + ' ' + settings.site_name + ' · Program affiliasi resmi';
+  document.getElementById('foot').innerHTML = '© ' + new Date().getFullYear() + ' ' + esc(settings.site_name) + ' · <a href="#/" style="color:#a9c4ff">Belanja produk</a> · <a href="profil/" style="color:#a9c4ff">Profil</a> · <a href="#/affiliate" style="color:#a9c4ff">Program affiliate</a> · <a href="#/cek" style="color:#a9c4ff">Cek pesanan</a>';
 }
 function affLink(kode) { return (settings.web_url || pageBase()) + '?ref=' + kode; }
 
 // ---------------------------------------------------------------- navigasi
+function rataBrand() {   // lebar subjudul = lebar judul PINTASLAB
+  document.querySelectorAll('.brand').forEach(function (br) {
+    var t = br.querySelector('b'), s = br.querySelector('small');
+    if (!t || !s || !s.textContent) return;
+    t.style.display = 'block'; t.style.width = 'max-content';
+    s.style.display = 'block'; s.style.width = 'max-content'; s.style.whiteSpace = 'nowrap'; s.style.letterSpacing = '0px'; s.style.marginRight = '0px';
+    var n = s.textContent.length, beda = t.getBoundingClientRect().width - s.getBoundingClientRect().width;
+    if (n > 1) { var ls = beda / (n - 1); s.style.letterSpacing = ls + 'px'; s.style.marginRight = (-ls) + 'px'; }
+  });
+}
+window.addEventListener('resize', rataBrand);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(rataBrand);
+var RUTE_TOKO = { '': 1, toko: 1, produk: 1, pesan: 1, pesanan: 1, cek: 1 };
+function waAdmin() { return String((settings.toko && settings.toko.wa_admin) || '').replace(/\D/g, '').replace(/^0/, '62'); }
 function renderNav(cur) {
   var t = token(), r = role(), h = '';
-  if (t) {
+  var sm = document.querySelector('.brand small'); if (sm) sm.textContent = RUTE_TOKO[cur] ? 'Automasi Cerdas' : 'Program Affiliasi';
+  rataBrand();
+  if (RUTE_TOKO[cur]) {
+    h = '<a href="#/" class="' + (cur === '' || cur === 'toko' || cur === 'produk' ? 'on' : '') + '">Produk</a><a href="profil/">Profil</a><a href="#/cek" class="' + (cur === 'cek' || cur === 'pesanan' ? 'on' : '') + '">Cek pesanan</a><a href="#/affiliate">Affiliate</a>';
+  } else if (t) {
     if (r.affiliate) h += '<a href="#/dashboard" class="' + (cur === 'dashboard' ? 'on' : '') + '">Dashboard</a>';
     if (r.admin) h += '<a href="#/admin" class="' + (cur === 'admin' ? 'on' : '') + '">Admin</a>';
     h += '<a href="#" id="logout">Keluar</a>';
   } else {
-    h = '<a href="#/masuk" class="' + (cur === 'masuk' ? 'on' : '') + '">Masuk</a><a class="btn sm" href="#/daftar" style="color:#fff">Daftar</a>';
+    h = '<a href="#/">Toko</a><a href="#/affiliate" class="' + (cur === 'affiliate' ? 'on' : '') + '">Affiliate</a><a href="#/masuk" class="' + (cur === 'masuk' ? 'on' : '') + '">Masuk</a><a class="btn sm" href="#/daftar" style="color:#fff">Daftar</a>';
   }
-  var nav = document.getElementById('nav'); nav.innerHTML = h;
+  var wa = waAdmin();
+  if (wa) {
+    var sapa = 'Halo ' + settings.site_name + ', ' + (RUTE_TOKO[cur] ? 'saya ingin bertanya tentang produk.' : (cur === 'dashboard' || cur === 'admin') && t ? 'saya affiliate dan ingin bertanya.' : 'saya ingin bertanya tentang program affiliate.');
+    h += '<a class="chatwa" target="_blank" rel="noopener" title="Chat admin via WhatsApp" aria-label="Chat admin via WhatsApp" href="https://wa.me/' + esc(wa) + '?text=' + encodeURIComponent(sapa) + '">' +
+      '<svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 9.5c.3 2.4 2.6 4.7 5 5l1.2-1.2 1.8.9-.4 1.6c-3.6.4-8-4-7.6-7.6l1.6-.4.9 1.8z" fill="currentColor" stroke="none"/></svg></a>';
+  }
+  h += '<button class="burger" id="burger" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>';
+  var nav = document.getElementById('nav'); nav.innerHTML = h; nav.classList.remove('open');
+  $('#burger', nav).onclick = function () { nav.classList.toggle('open'); };
   var lo = $('#logout', nav);
   if (lo) lo.onclick = async function (e) { e.preventDefault(); try { await api('logout', { token: token() }); } catch (x) {} clearSession(); toast('Anda sudah keluar.'); go(''); };
 }
@@ -787,7 +1193,7 @@ function route() {
 }
 
 // ---------------------------------------------------------------- BERANDA
-routes[''] = function () {
+routes.affiliate = function () {
   var k = settings.komisi, cd = settings.cookie_days;
   app.innerHTML =
   '<section class="hero"><div>' +
@@ -822,6 +1228,11 @@ routes[''] = function () {
     '<div><b>Real-time</b><span>pantau klik & penjualan di dashboard</span></div>' +
     '<div><b>Gratis</b><span>tanpa biaya pendaftaran</span></div>' +
   '</div>' +
+  ((settings.produk || []).length ? '<div class="gap"></div><h2 class="sec-title">Produk yang bisa Anda promosikan</h2>' +
+    '<div class="pgrid">' + settings.produk.map(function (x) {
+      return '<div class="pcard">' + produkTile(x) + stripFlash(x) + '<div class="pbody"><b>' + esc(x.nama) + '</b>' + hrgHtml(x, { mulai: x.mulai_dari }) +
+        '<span class="pkom">Komisi ' + rp(x.komisi_rp) + '</span>' + (x.deskripsi ? '<p class="pdesc">' + esc(x.deskripsi) + '</p>' : '') + '</div></div>';
+    }).join('') + '</div>' : '') +
   '<div class="gap"></div><h2 class="sec-title">Info komisi</h2>' + infoHtml() +
   '<div class="gap"></div><h2 class="sec-title">Pertanyaan umum</h2>' +
   '<details><summary>Kapan status komisi berubah?</summary><p>Komisi berstatus "Menunggu" sampai pesanan diverifikasi admin, lalu menjadi "Disetujui", dan "Dibayar" setelah ditransfer ke rekening/e-wallet yang Anda isi di dashboard.</p></details>' +
@@ -958,6 +1369,55 @@ function chart(data) {
       '<span>' + Number(d.tanggal.slice(8)) + '/' + Number(d.tanggal.slice(5, 7)) + '</span></div>';
   }).join('') + '</div><div class="legend"><span><i style="background:var(--acc)"></i>Klik</span><span><i style="background:var(--amb)"></i>Penjualan</span></div>';
 }
+var WARNA_PRODUK = ['linear-gradient(135deg,#1667e0,#2bb5ff)', 'linear-gradient(135deg,#ff7a2f,#ffb347)', 'linear-gradient(135deg,#0b1736,#1d4fb8)', 'linear-gradient(135deg,#6d4aff,#2bb5ff)', 'linear-gradient(135deg,#0fa47a,#2bb5ff)'];
+function warnaProduk(id) { var h = 0; String(id).split('').forEach(function (c) { h = (h * 31 + c.charCodeAt(0)) | 0; }); return WARNA_PRODUK[Math.abs(h) % WARNA_PRODUK.length]; }
+function inisial(nama) { return String(nama || '?').split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0); }).join('').toUpperCase(); }
+function produkTile(x, cls) {
+  return '<div class="' + (cls || 'pimg') + '" style="background:' + warnaProduk(x.id) + '">' + (x.gambar ? '<img src="' + esc(x.gambar) + '" alt="" loading="lazy">' : esc(inisial(x.nama))) + (cls ? '' : pitaHarga(x)) + '</div>';
+}
+function keInputWIB(ms) { return ms ? new Date(Number(ms) + 7 * 36e5).toISOString().slice(0, 16) : ''; }
+function dariInputWIB(v) { return v ? Date.parse(v + ':00+07:00') : ''; }
+var SELISIH_JAM = 0;   // selisih jam perangkat vs server
+function sekarang() { return Date.now() + SELISIH_JAM; }
+function hrgHtml(o, opt) {
+  opt = opt || {};
+  var jual = o.harga_jual != null ? o.harga_jual : o.harga, coret = o.harga_coret || 0;
+  var pct = coret ? Math.round((1 - jual / coret) * 100) : 0;
+  return '<span class="hrg">' + (opt.mulai ? '<span class="mulai">mulai</span>' : '') + '<span class="jual' + (o.tipe === 'flash' ? ' fl' : '') + '">' + rp(jual) + '</span>' +
+    (coret ? '<s>' + rp(coret) + '</s>' + (pct > 0 ? '<span class="disk">-' + pct + '%</span>' : '') : '') + '</span>';
+}
+function pitaHarga(x) {
+  if (x.flash && x.flash.status === 'aktif') return '<span class="ribbon">⚡ FLASH SALE</span>';
+  if (x.flash && x.flash.status === 'segera') return '<span class="ribbon soon">⚡ SEGERA</span>';
+  if (x.tipe === 'promo') return '<span class="ribbon promo">PROMO</span>';
+  return '';
+}
+function sisaWaktu(ms) {
+  ms = Math.max(0, ms); var d = Math.floor(ms / 864e5), h = Math.floor(ms % 864e5 / 36e5), m = Math.floor(ms % 36e5 / 6e4), s = Math.floor(ms % 6e4 / 1e3);
+  var p = function (n) { return (n < 10 ? '0' : '') + n; };
+  return { d: d, h: p(h), m: p(m), s: p(s), teks: (d ? d + ' hari ' : '') + p(h) + ':' + p(m) + ':' + p(s) };
+}
+function stripFlash(x) {
+  if (!x.flash) return '';
+  var aktif = x.flash.status === 'aktif', t = aktif ? x.flash.akhir : x.flash.mulai;
+  return '<div class="fstrip' + (aktif ? '' : ' soon') + '"><span>⚡ ' + (aktif ? 'Berakhir' : 'Mulai') + '</span><b data-cd="' + t + '">' + sisaWaktu(t - sekarang()).teks + '</b></div>';
+}
+function bannerFlash(x) {
+  if (!x.flash) return '';
+  var aktif = x.flash.status === 'aktif', t = aktif ? x.flash.akhir : x.flash.mulai, w = sisaWaktu(t - sekarang());
+  return '<div class="fbanner' + (aktif ? '' : ' soon') + '"><div class="t">⚡ ' + (aktif ? 'FLASH SALE' : 'FLASH SALE SEGERA DIMULAI') + '</div>' +
+    '<div class="s">' + (aktif ? 'Harga spesial berakhir dalam:' : 'Harga flash mulai ' + rp(x.flash.harga_mulai) + ', dimulai dalam:') + '</div>' +
+    '<div class="cdbox" data-cdbox="' + t + '"><span>' + w.d + '<small>HARI</small></span><i>:</i><span>' + w.h + '<small>JAM</small></span><i>:</i><span>' + w.m + '<small>MENIT</small></span><i>:</i><span>' + w.s + '<small>DETIK</small></span></div></div>';
+}
+var _cdHabis = false;
+setInterval(function () {
+  var now = sekarang(), habis = false;
+  $$('[data-cd]').forEach(function (el) { var t = Number(el.dataset.cd); el.textContent = sisaWaktu(t - now).teks; if (t <= now) habis = true; });
+  $$('[data-cdbox]').forEach(function (el) { var t = Number(el.dataset.cdbox), w = sisaWaktu(t - now), sp = el.querySelectorAll('span');
+    if (sp.length === 4) { sp[0].firstChild.nodeValue = w.d; sp[1].firstChild.nodeValue = w.h; sp[2].firstChild.nodeValue = w.m; sp[3].firstChild.nodeValue = w.s; } if (t <= now) habis = true; });
+  if (habis && !_cdHabis) { _cdHabis = true; segarkanProduk().then(function () { _cdHabis = false; route(); }); }   // flash mulai/berakhir: muat ulang harga
+}, 1000);
+function produkLink(kode, id) { return affLink(kode) + '&p=' + encodeURIComponent(id); }
 function infoHtml() {
   var list = settings.info || [];
   if (!list.length) return '<p class="muted">Belum ada info komisi.</p>';
@@ -999,6 +1459,15 @@ routes.dashboard = async function () {
     '<div class="stat"><span>Komisi menunggu</span><b>' + rp(s.menunggu) + '</b><small>sedang diverifikasi</small></div>' +
     '<div class="stat hi"><span>Siap dibayar</span><b>' + rp(s.disetujui) + '</b><small>sudah dibayar ' + rp(s.dibayar) + '</small></div>' +
   '</div>' +
+  ((d.produk || []).length ? '<div class="card"><div class="row-between"><h3>Produk untuk dipromosikan</h3><span class="muted small">Setiap produk punya link sendiri</span></div><div class="pgrid">' +
+    d.produk.map(function (x) {
+      var pl = produkLink(p.kode, x.id), teks = x.nama + ' dari ' + settings.site_name + ', cek di sini: ' + pl;
+      return '<div class="pcard" style="box-shadow:none">' + produkTile(x) + stripFlash(x) + '<div class="pbody"><b>' + esc(x.nama) + '</b>' + hrgHtml(x, { mulai: x.mulai_dari }) +
+        '<span class="pkom">Komisi Anda ' + rp(x.komisi_rp) + '</span><span class="pmeta">' + esc(x.komisi_label) + ' · ' + angka(x.klik) + ' klik · ' + angka(x.terjual) + ' terjual</span>' +
+        '<div class="pact"><button class="btn sm" data-copy="' + esc(pl) + '">Salin link</button>' +
+        '<a class="btn ghost sm" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(teks) + '">WhatsApp</a>' +
+        '<button class="btn ghost sm" data-test="' + esc(p.kode) + '" data-p="' + esc(x.id) + '">Uji</button></div></div></div>';
+    }).join('') + '</div></div>' : '') +
   '<div class="grid2">' +
     '<div class="card"><h3>Klik & penjualan 14 hari terakhir</h3>' + chart(d.grafik) + '</div>' +
     '<div class="card"><h3>Buat link ke produk tertentu</h3>' +
@@ -1011,7 +1480,7 @@ routes.dashboard = async function () {
   '<div class="card"><h3>Info komisi</h3>' + infoHtml() + '</div>' +
   '<div class="card"><div class="row-between"><h3>Penjualan dari link Anda</h3><span class="muted small">' + d.penjualan.length + ' terbaru</span></div>' +
   (d.penjualan.length ? '<div class="tbl"><table><tr><th>Waktu</th><th>No. order</th><th>Nilai</th><th>Komisi</th><th>Status</th></tr>' +
-    d.penjualan.map(function (x) { return '<tr><td class="nowrap">' + tgl(x.waktu) + '</td><td>' + esc(x.order_id) + '</td><td class="nowrap">' + rp(x.nilai) + '</td><td class="nowrap"><b>' + rp(x.komisi) + '</b></td><td>' + badge(x.status) + (x.catatan ? '<div class="tiny muted">' + esc(x.catatan) + '</div>' : '') + '</td></tr>'; }).join('') + '</table></div>'
+    d.penjualan.map(function (x) { return '<tr><td class="nowrap">' + tgl(x.waktu) + '</td><td>' + esc(x.order_id) + (x.produk ? '<div class="tiny muted">' + esc(x.produk) + '</div>' : '') + '</td><td class="nowrap">' + rp(x.nilai) + '</td><td class="nowrap"><b>' + rp(x.komisi) + '</b></td><td>' + badge(x.status) + (x.catatan ? '<div class="tiny muted">' + esc(x.catatan) + '</div>' : '') + '</td></tr>'; }).join('') + '</table></div>'
     : empty('🛒', 'Belum ada penjualan. Bagikan link Anda untuk mulai!')) + '</div>' +
   '<div class="card"><div class="row-between"><h3>Klik terbaru</h3><span class="muted small">' + d.klik.length + ' terbaru</span></div>' +
   (d.klik.length ? '<div class="tbl"><table><tr><th>Waktu</th><th>Sumber</th><th>Halaman</th><th>Perangkat</th></tr>' +
@@ -1041,11 +1510,22 @@ routes.dashboard = async function () {
 };
 
 // ---------------------------------------------------------------- ADMIN
+function barisVarian(v) {
+  v = v || {};
+  return '<tr data-vid="' + esc(v.id || '') + '"><td><input data-k="nama" placeholder="mis. Basic" value="' + esc(v.nama || '') + '"></td>' +
+    '<td><input data-k="harga" type="number" min="0" style="width:110px" value="' + esc(v.harga || '') + '"></td>' +
+    '<td><input data-k="harga_promo" type="number" min="0" style="width:110px" value="' + esc(v.harga_promo || '') + '"></td>' +
+    '<td><input data-k="harga_flash" type="number" min="0" style="width:110px" value="' + esc(v.harga_flash || '') + '"></td>' +
+    '<td style="text-align:center"><input data-k="tampil" type="checkbox" style="width:18px;height:18px" ' + (v.tampil === false ? '' : 'checked') + '></td>' +
+    '<td><button type="button" class="x" title="Hapus varian" data-vhapus>×</button></td></tr>';
+}
+var produkEdit = null, pesananFilter = 'baru';
 var adminTab = 'ringkasan', adminData = null, affFilter = '', jualFilter = 'menunggu';
 routes.admin = async function (keepTab) {
   if (!adminData || !keepTab) loading('Memuat data admin…');
   try { adminData = await api('admin', { token: token() }); } catch (e) { toast(e.message, true); return go(token() ? 'dashboard' : 'masuk'); }
-  applySettings({ site_name: adminData.settings.site_name, komisi: adminData.settings.komisi, cookie_days: adminData.settings.cookie_days, web_url: adminData.settings.web_url, info: adminData.settings.info, atribusi: adminData.settings.atribusi });
+  applySettings({ site_name: adminData.settings.site_name, komisi: adminData.settings.komisi, cookie_days: adminData.settings.cookie_days, web_url: adminData.settings.web_url, info: adminData.settings.info, atribusi: adminData.settings.atribusi, produk: adminData.produk.filter(function (x) { return x.tampil; }), toko: Object.assign({}, settings.toko, { wa_admin: adminData.settings.wa_admin }) });
+  renderNav('admin');
   renderAdmin();
 };
 async function adminDo(params, btn, confirmMsg) {
@@ -1057,11 +1537,12 @@ async function adminDo(params, btn, confirmMsg) {
 }
 function renderAdmin() {
   var D = adminData, T = D.total, menungguN = D.penjualan.filter(function (x) { return x.status === 'menunggu'; }).length;
-  var tabs = [['ringkasan', 'Ringkasan'], ['affiliate', 'Affiliate'], ['penjualan', 'Penjualan'], ['tambah', 'Tambah data'], ['pengaturan', 'Pengaturan & integrasi']];
+  var tabs = [['ringkasan', 'Ringkasan'], ['pesanan', 'Pesanan'], ['affiliate', 'Affiliate'], ['penjualan', 'Penjualan'], ['produk', 'Produk'], ['tambah', 'Tambah data'], ['pengaturan', 'Pengaturan & integrasi']];
   var body = '';
   if (adminTab === 'ringkasan') {
     body =
     '<div class="stats">' +
+      '<div class="stat"><span>Pesanan baru</span><b>' + angka(T.pesanan_baru) + '</b><small>perlu diproses</small></div>' +
       '<div class="stat"><span>Affiliate aktif</span><b>' + angka(T.aktif) + '</b><small>dari ' + angka(T.affiliate) + ' terdaftar</small></div>' +
       '<div class="stat"><span>Total klik</span><b>' + angka(T.klik) + '</b></div>' +
       '<div class="stat"><span>Penjualan</span><b>' + angka(T.penjualan) + '</b></div>' +
@@ -1095,10 +1576,66 @@ function renderAdmin() {
       (menungguN ? '<button class="btn sm" id="allok">Setujui semua yang menunggu (' + menungguN + ')</button>' : '') + '</div>' +
     '<div class="tbl"><table><tr><th>Waktu</th><th>Affiliate</th><th>No. order</th><th>Nilai</th><th>Komisi</th><th>Sumber</th><th>Status</th><th>Aksi</th></tr>' +
     (rows.map(function (x) {
-      return '<tr><td class="nowrap">' + tgl(x.waktu) + '</td><td><b>' + esc(x.nama) + '</b><div class="muted tiny">' + esc(x.kode) + '</div></td><td>' + esc(x.order_id) + (x.catatan ? '<div class="tiny" style="color:#92400e">⚠ ' + esc(x.catatan) + '</div>' : '') + '</td><td class="nowrap">' + rp(x.nilai) + '</td><td class="nowrap">' + rp(x.komisi) + '</td><td class="muted small">' + esc(x.sumber) + '</td><td>' + badge(x.status) + '</td>' +
+      return '<tr><td class="nowrap">' + tgl(x.waktu) + '</td><td><b>' + esc(x.nama) + '</b><div class="muted tiny">' + esc(x.kode) + '</div></td><td>' + esc(x.order_id) + (x.produk ? '<div class="tiny muted">📦 ' + esc(x.produk) + '</div>' : '') + (x.catatan ? '<div class="tiny" style="color:#92400e">⚠ ' + esc(x.catatan) + '</div>' : '') + '</td><td class="nowrap">' + rp(x.nilai) + '</td><td class="nowrap">' + rp(x.komisi) + '</td><td class="muted small">' + esc(x.sumber) + '</td><td>' + badge(x.status) + '</td>' +
       '<td>' + (x.status === 'menunggu' ? '<div class="acts"><button class="btn sm" data-st="disetujui" data-id="' + esc(x.id) + '">Setujui</button><button class="btn red sm" data-st="ditolak" data-id="' + esc(x.id) + '">Tolak</button></div>'
         : x.status === 'ditolak' ? '<button class="btn ghost sm" data-st="disetujui" data-id="' + esc(x.id) + '" title="Tetap beri komisi">Tetap setujui</button>' : '') + '</td></tr>';
     }).join('') || '<tr><td colspan="8">' + empty('📭', 'Tidak ada penjualan dengan status ini.') + '</td></tr>') + '</table></div></div>';
+  } else if (adminTab === 'pesanan') {
+    var pl = D.pesanan.filter(function (x) { return pesananFilter === 'semua' || x.status === pesananFilter; });
+    body = '<div class="card"><div class="row-between"><div class="inline"><h3 style="margin:0 8px 0 0">Pesanan dari pembeli</h3><select id="pf" style="width:auto">' +
+      [['baru', 'Baru'], ['lunas', 'Lunas'], ['batal', 'Batal'], ['semua', 'Semua']].map(function (o) { return '<option value="' + o[0] + '"' + (pesananFilter === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></div>' +
+      '<span class="small muted">Tandai <b>Lunas</b> setelah pembayaran diterima, komisi affiliate otomatis disetujui.</span></div>' +
+      '<div class="tbl"><table><tr><th>Waktu</th><th>No. pesanan</th><th>Pembeli</th><th>Produk</th><th>Total</th><th>Affiliate</th><th>Status</th><th>Aksi</th></tr>' +
+      (pl.map(function (x) {
+        var st = STATUS_PESANAN[x.status] || [x.status, ''];
+        var waNo = String(x.wa || '').replace(/\D/g, '').replace(/^0/, '62');
+        return '<tr><td class="nowrap">' + tgl(x.waktu) + '</td><td><code>' + esc(x.id) + '</code></td>' +
+          '<td style="min-width:170px"><b>' + esc(x.nama) + '</b><div class="tiny"><a target="_blank" rel="noopener" href="https://wa.me/' + esc(waNo) + '?text=' + encodeURIComponent('Halo ' + x.nama + ', terima kasih atas pesanan ' + x.id + ' di ' + settings.site_name + '.') + '">💬 ' + esc(x.wa) + '</a></div>' +
+          (x.email ? '<div class="tiny muted">' + esc(x.email) + '</div>' : '') + (x.catatan ? '<div class="tiny muted">📝 ' + esc(x.catatan) + '</div>' : '') + '</td>' +
+          '<td>' + esc(x.nama_produk) + ' × ' + x.jumlah + '</td><td class="nowrap"><b>' + rp(x.total_bayar || x.total) + '</b>' + (x.kode_unik ? '<div class="tiny muted">kode unik ' + x.kode_unik + '</div>' : '') + '</td>' +
+          '<td>' + (x.kode_affiliate ? '<code>' + esc(x.kode_affiliate) + '</code>' : '<span class="muted">–</span>') + '</td>' +
+          '<td><span class="badge ' + st[1] + '">' + ({ baru: 'Baru', lunas: 'Lunas', batal: 'Batal' }[x.status] || esc(x.status)) + '</span></td>' +
+          '<td>' + (x.status === 'baru' ? '<div class="acts"><button class="btn sm" data-ps="lunas" data-pid="' + esc(x.id) + '">Lunas</button><button class="btn red sm" data-ps="batal" data-pid="' + esc(x.id) + '">Batal</button></div>'
+                : '<button class="btn ghost sm" data-ps="baru" data-pid="' + esc(x.id) + '">Kembalikan ke Baru</button>') + '</td></tr>';
+      }).join('') || '<tr><td colspan="8">' + empty('🛒', 'Belum ada pesanan dengan status ini.') + '</td></tr>') + '</table></div></div>';
+  } else if (adminTab === 'produk') {
+    var pe = produkEdit;
+    body = (pe ? '<div class="card" id="pform"><div class="row-between"><h3>' + (pe.id ? 'Edit produk: ' + esc(pe.nama) : 'Tambah produk') + '</h3><button class="btn ghost sm" id="pbatal">Batal</button></div>' +
+      '<form id="fprod"><div class="grid2" style="gap:0 14px">' +
+      '<label>Kode produk <span class="opt">(unik, huruf/angka)</span><input name="id" required maxlength="20" style="text-transform:uppercase" placeholder="CHATBOT" value="' + esc(pe.id) + '"' + (pe.id ? ' readonly' : '') + '></label>' +
+      '<label>Nama produk<input name="nama" required maxlength="100" value="' + esc(pe.nama) + '"></label>' +
+      '<label>Link halaman produk <span class="opt">(/path di toko atau https://...)</span><input name="link" required placeholder="/produk/chatbot-whatsapp" value="' + esc(pe.link) + '"></label>' +
+      '<label>Harga normal (Rp)<input name="harga" type="number" min="0" value="' + esc(pe.harga) + '"></label>' +
+      '<label>Harga promo (Rp) <span class="opt">(opsional, harga normal dicoret)</span><input name="harga_promo" type="number" min="0" value="' + esc(pe.harga_promo || '') + '"></label>' +
+      '<label>Komisi produk <span class="opt">("20%" atau "50000", kosong = komisi affiliate)</span><input name="komisi_produk" maxlength="20" placeholder="kosong = ikut komisi affiliate" value="' + esc(pe.komisi_produk) + '"></label>' +
+      '<label>Link gambar <span class="opt">(opsional, https://...)</span><input name="gambar" placeholder="https://..." value="' + esc(pe.gambar) + '"></label>' +
+      '</div><label>Deskripsi singkat<input name="deskripsi" maxlength="300" value="' + esc(pe.deskripsi) + '"></label>' +
+      '<div class="fsbox"><div class="lbl">⚡ Flash sale <span class="opt" style="text-transform:none;font-weight:400">(opsional, waktu WIB)</span></div><div class="grid2" style="gap:0 14px">' +
+        '<label>Mulai<input name="flash_mulai" type="datetime-local" value="' + esc(keInputWIB(pe.flash_mulai)) + '"></label>' +
+        '<label>Berakhir<input name="flash_akhir" type="datetime-local" value="' + esc(keInputWIB(pe.flash_akhir)) + '"></label>' +
+        '<label>Harga flash sale (Rp) <span class="opt">(produk tanpa varian)</span><input name="harga_flash" type="number" min="0" value="' + esc(pe.harga_flash || '') + '"></label>' +
+        '<div class="small muted" style="align-self:center">Produk dengan varian: isi harga flash di tiap varian di bawah.' + (pe.status_flash ? ' Status: <b>' + { aktif: 'sedang berlangsung', segera: 'terjadwal', selesai: 'sudah berakhir' }[pe.status_flash] + '</b>' : '') + '</div>' +
+      '</div></div>' +
+      '<div class="lbl">Varian produk <span class="opt" style="text-transform:none;font-weight:400">(opsional, harga berbeda per varian)</span></div>' +
+      '<div class="tbl"><table class="vedit"><thead><tr><th>Nama varian</th><th>Harga</th><th>Harga promo</th><th>Harga flash</th><th>Tampil</th><th></th></tr></thead><tbody id="vrows">' +
+        (pe.varian_semua || []).map(barisVarian).join('') + '</tbody></table></div>' +
+      '<button type="button" class="btn ghost sm" id="vtambah" style="margin-bottom:16px">+ Tambah varian</button>' +
+      '<div class="grid2" style="gap:0 14px;align-items:end"><label>Urutan tampil<input name="urutan" type="number" value="' + esc(pe.urutan || '') + '"></label>' +
+      '<label class="check"><input type="checkbox" name="tampil" ' + (pe.id ? (pe.tampil ? 'checked' : '') : 'checked') + '> Tampilkan di web</label></div>' +
+      '<button class="btn">Simpan produk</button></form></div>' : '') +
+    '<div class="card"><div class="row-between"><h3>' + D.produk.length + ' produk</h3><button class="btn sm" id="pbaru">+ Tambah produk</button></div>' +
+    '<p class="small muted" style="margin-top:-4px">Bisa juga diedit langsung di tab <b>Produk</b> pada Google Sheet. Link affiliate per produk: <code>…?ref=KODE&amp;p=KODEPRODUK</code></p>' +
+    '<div class="tbl"><table><tr><th>Produk</th><th>Harga</th><th>Komisi</th><th>Klik</th><th>Terjual</th><th>Omzet</th><th>Status</th><th>Aksi</th></tr>' +
+    (D.produk.map(function (x) {
+      return '<tr class="' + (x.tampil ? '' : 'off') + '"><td style="min-width:220px"><div class="prow">' + produkTile(x, 'pthumb') + '<div><b>' + esc(x.nama) + '</b><div class="tiny muted"><code>' + esc(x.id) + '</code> · ' + esc(x.link) + '</div></div></div></td>' +
+        '<td class="nowrap">' + hrgHtml(x, { mulai: x.mulai_dari }) + (x.varian_semua && x.varian_semua.length ? '<div class="tiny muted">' + x.varian_semua.length + ' varian</div>' : '') +
+          (x.status_flash ? '<div><span class="badge ' + { aktif: 'b-ditolak', segera: 'b-dibayar', selesai: 'b-nonaktif' }[x.status_flash] + '">⚡ ' + { aktif: 'Flash aktif', segera: 'Flash terjadwal', selesai: 'Flash selesai' }[x.status_flash] + '</span></div>' : '') +
+          '</td><td class="small">' + esc(x.komisi_label) + (x.komisi_produk ? '<div class="tiny muted">≈ ' + rp(x.komisi_rp) + '</div>' : '') + '</td>' +
+        '<td>' + angka(x.stats.klik) + '</td><td>' + angka(x.stats.terjual) + '</td><td class="nowrap">' + rp(x.stats.omzet) + '</td>' +
+        '<td>' + (x.tampil ? '<span class="badge b-disetujui">Tampil</span>' : '<span class="badge b-nonaktif">Tersembunyi</span>') + '</td>' +
+        '<td><div class="acts"><button class="btn ghost sm" data-pedit="' + esc(x.id) + '">Edit</button><button class="btn ghost sm" data-ptoggle="' + esc(x.id) + '">' + (x.tampil ? 'Sembunyikan' : 'Tampilkan') + '</button>' +
+        '<button class="btn red sm" data-phapus="' + esc(x.id) + '" data-nama="' + esc(x.nama) + '">Hapus</button></div></td></tr>';
+    }).join('') || '<tr><td colspan="8">' + empty('📦', 'Belum ada produk. Klik "+ Tambah produk".') + '</td></tr>') + '</table></div></div>';
   } else if (adminTab === 'tambah') {
     body = '<div class="grid2">' +
       '<div class="card"><h3>Tambah affiliate</h3><p class="muted small" style="margin-top:-6px">Untuk mendaftarkan seseorang secara langsung. Ia bisa masuk dengan OTP ke email ini.</p>' +
@@ -1107,6 +1644,7 @@ function renderAdmin() {
       '<div class="card"><h3>Catat penjualan manual</h3><p class="muted small" style="margin-top:-6px">Untuk order lewat WhatsApp / offline ketika pembeli menyebutkan kode affiliate. Langsung berstatus disetujui.</p>' +
       '<form id="fman"><label>Kode affiliate<input name="ref" required style="text-transform:uppercase" list="kodes"></label>' +
       '<datalist id="kodes">' + D.affiliate.map(function (a) { return '<option value="' + esc(a.kode) + '">' + esc(a.nama) + '</option>'; }).join('') + '</datalist>' +
+      '<label>Produk <span class="opt">(opsional, untuk komisi per produk)</span><select name="produk" id="manprod"><option value="">— Tanpa produk —</option>' + D.produk.map(function (x) { return '<option value="' + esc(x.id) + '" data-harga="' + x.harga + '">' + esc(x.nama) + ' (' + rp(x.harga) + ')</option>'; }).join('') + '</select></label>' +
       '<label>No. order<input name="order_id" required placeholder="Contoh: WA-0012"></label><label>Nilai penjualan (Rp)<input name="nilai" type="number" min="0" required></label><button class="btn">Catat penjualan</button></form></div></div>';
   } else {
     var st = D.settings;
@@ -1114,7 +1652,14 @@ function renderAdmin() {
     var web = st.web_url || pageBase();
     body = '<div class="grid2"><div class="card"><h3>Pengaturan program</h3><form id="fset">' +
       '<label>Nama program<input name="site_name" value="' + esc(st.site_name) + '"></label>' +
-      '<label>URL toko (tujuan link affiliate)<input name="target_url" type="url" value="' + esc(DEMO ? 'https://tokokita.id' : st.target_url) + '"' + (DEMO ? ' title="Pada pratinjau, link selalu ke toko contoh"' : '') + '></label>' +
+      '<label class="check"><input type="checkbox" name="toko_bawaan" ' + (st.toko_bawaan ? 'checked' : '') + '> Pakai halaman toko bawaan (pembeli memesan langsung di web ini)</label>' +
+      '<label class="check"><input type="checkbox" name="kode_unik" ' + (st.kode_unik ? 'checked' : '') + '> Tambahkan kode unik 3 angka ke total pembayaran</label>' +
+      '<label>No. WhatsApp admin <span class="opt">(untuk konfirmasi pesanan)</span><input name="wa_admin" inputmode="tel" placeholder="08xxxxxxxxxx" value="' + esc(st.wa_admin) + '"></label>' +
+      '<label>Info pembayaran <span class="opt">(tampil setelah pembeli memesan)</span><textarea name="info_pembayaran" maxlength="1000">' + esc(st.info_pembayaran) + '</textarea></label>' +
+      '<div class="lbl" style="margin:-4px 0 6px">Rekening pembayaran</div>' +
+      ((st.rekening || []).length ? '<div class="acts" style="margin-bottom:6px">' + st.rekening.map(function (r) { return '<span class="badge b-dibayar">' + esc(r.bank) + ' · ' + esc(r.nomor) + '</span>'; }).join('') + '</div>' : '<p class="tiny muted" style="margin:0 0 6px">Belum ada rekening yang ditampilkan.</p>') +
+      '<p class="tiny muted" style="margin:0 0 14px">Tambah/ubah rekening di tab <b>Rekening</b> pada Google Sheet (satu baris = satu rekening, kolom tampil = ya).</p>' +
+      '<label>URL toko luar <span class="opt">(dipakai jika toko bawaan dimatikan)</span><input name="target_url" type="url" value="' + esc(DEMO ? 'https://pintaslab.my.id' : st.target_url) + '"' + (DEMO ? ' title="Pada pratinjau, link selalu ke toko contoh"' : '') + '></label>' +
       '<label>Alamat web affiliate ini <span class="opt">(untuk link affiliate)</span><input name="web_url" value="' + esc(st.web_url) + '" placeholder="' + esc(pageBase()) + '"></label>' +
       '<div class="grid2" style="gap:0 12px"><label>Komisi default (%)<input name="komisi" type="number" step="0.5" min="0" max="100" value="' + st.komisi + '"></label>' +
       '<label>Masa berlaku link (hari)<input name="cookie_days" type="number" min="1" max="365" value="' + st.cookie_days + '"></label></div>' +
@@ -1123,14 +1668,24 @@ function renderAdmin() {
         '<option value="pertama"' + (st.atribusi === 'pertama' ? ' selected' : '') + '>Affiliate yang diklik pertama kali</option></select></label>' +
       '<label class="check"><input type="checkbox" name="auto_approve" ' + (st.auto_approve ? 'checked' : '') + '> Setujui penjualan otomatis (tanpa cek manual)</label>' +
       '<label>Email admin <span class="opt">(pisahkan dengan koma)</span><input name="admin_emails" value="' + esc(st.admin_emails) + '"></label>' +
-      '<button class="btn">Simpan pengaturan</button></form></div>' +
+      '<label>Email pengirim OTP <span class="opt">(alias, boleh lebih dari satu, pisahkan dengan koma)</span><input name="email_pengirim" placeholder="noreply@pintaslab.my.id, otp@pintaslab.my.id" value="' + esc(st.email_pengirim) + '"></label>' +
+      (function () {
+        var list = String(st.email_pengirim || '').split(/[\s,;]+/).filter(Boolean), reg = st.alias_gmail || [];
+        if (!list.length) return '<p class="tiny muted" style="margin:-6px 0 14px">Kosongkan untuk mengirim dari akun Google utama.' + (reg.length ? ' Alias terdaftar di Gmail: ' + esc(reg.join(', ')) : '') + '</p>';
+        return '<div class="acts" style="margin:-6px 0 14px">' + list.map(function (a) {
+          var ok = reg.indexOf(a) >= 0;
+          return '<span class="badge ' + (ok ? 'b-disetujui' : 'b-menunggu') + '" title="' + (ok ? 'Terdaftar di Gmail' : 'Belum terdaftar di Gmail &quot;Kirim email sebagai&quot; — akan dilewati') + '">' + (ok ? '✓ ' : '⚠ ') + esc(a) + '</span>';
+        }).join('') + '</div>';
+      })() +
+      '<label class="check"><input type="checkbox" name="email_giliran" ' + (st.email_giliran ? 'checked' : '') + '> Pakai alias bergiliran (jika lebih dari satu). Jika tidak dicentang: alias pertama dipakai, sisanya cadangan.</label>' +
+      '<label>Balas ke <span class="opt">(opsional, satu alamat)</span><input name="email_balasan" type="email" placeholder="info@pintaslab.my.id" value="' + esc(st.email_balasan) + '"></label>' +      '<button class="btn">Simpan pengaturan</button></form></div>' +
     '<div class="card"><h3>Integrasi ke toko Anda</h3>' +
-      '<p class="small"><b>Format link affiliate</b></p><pre>' + esc(web) + '?ref=KODE\n' + esc(web) + '?ref=KODE&to=/produk/nama</pre>' +
+      '<p class="small"><b>Format link affiliate</b></p><pre>' + esc(web) + '?ref=KODE\n' + esc(web) + '?ref=KODE&p=KODEPRODUK   (link produk)\n' + esc(web) + '?ref=KODE&to=/halaman</pre>' +
       '<p class="small"><b>Cara 1 — skrip di website toko.</b> Pasang di semua halaman toko:</p>' +
       '<pre>&lt;script src="' + esc(web.replace(/index\.html$/, '').replace(/\/?$/, '/')) + 'track.js"&gt;&lt;/script&gt;</pre>' +
-      '<p class="small">Lalu di halaman "pembayaran berhasil":</p><pre>&lt;script&gt;AffTrack.conversion("NO-ORDER", 150000);&lt;/script&gt;</pre>' +
+      '<p class="small">Lalu di halaman "pembayaran berhasil" (kode produk opsional, untuk komisi per produk):</p><pre>&lt;script&gt;AffTrack.conversion("NO-ORDER", 150000, "KODEPRODUK");&lt;/script&gt;</pre>' +
       '<p class="small"><b>Cara 2 — dari server toko</b> (penjualan langsung disetujui):</p>' +
-      '<pre>POST ' + esc(apiUrl) + '\nContent-Type: text/plain\n\n{"action":"conversion","api_key":"' + esc(st.api_key) + '",\n "order_id":"INV-1001","nilai":150000,\n "ref":"KODE","klik":"ID_KLIK","approved":true}</pre>' +
+      '<pre>POST ' + esc(apiUrl) + '\nContent-Type: text/plain\n\n{"action":"conversion","api_key":"' + esc(st.api_key) + '",\n "order_id":"INV-1001","nilai":150000,"produk":"KODEPRODUK",\n "ref":"KODE","klik":"ID_KLIK","approved":true}</pre>' +
       '<div class="row-between"><span class="small">API key: <code>' + esc(st.api_key) + '</code></span><button class="btn ghost sm" id="newkey">Buat API key baru</button></div>' +
       '<p class="small"><b>Cara 3 — manual</b> lewat tab "Tambah data" (order WhatsApp).</p>' +
     '</div></div><div class="gap"></div>' +
@@ -1140,7 +1695,7 @@ function renderAdmin() {
     infoHtml() + '</div>';
   }
   app.innerHTML = '<div class="row-between"><div><h1>Panel Admin</h1><p class="sub" style="margin:0">' + esc(D.settings.site_name) + (DEMO ? '' : ' · data tersimpan di Google Sheet') + '</p></div><button class="btn ghost sm" id="refresh">↻ Muat ulang</button></div><div class="gap"></div>' +
-    '<div class="tabs">' + tabs.map(function (t) { return '<button data-tab="' + t[0] + '" class="' + (adminTab === t[0] ? 'on' : '') + '">' + t[1] + (t[0] === 'penjualan' && menungguN ? '<span class="cnt">' + menungguN + '</span>' : '') + '</button>'; }).join('') + '</div>' + body;
+    '<div class="tabs">' + tabs.map(function (t) { return '<button data-tab="' + t[0] + '" class="' + (adminTab === t[0] ? 'on' : '') + '">' + t[1] + (t[0] === 'penjualan' && menungguN ? '<span class="cnt">' + menungguN + '</span>' : '') + (t[0] === 'pesanan' && D.total.pesanan_baru ? '<span class="cnt">' + D.total.pesanan_baru + '</span>' : '') + '</button>'; }).join('') + '</div>' + body;
 
   $('#refresh').onclick = function () { busy(this, function () { return routes.admin(true); }); };
   $$('[data-tab]').forEach(function (b) { b.onclick = function () { adminTab = b.dataset.tab; renderAdmin(); }; });
@@ -1152,57 +1707,217 @@ function renderAdmin() {
   $$('[data-pay]').forEach(function (b) { b.onclick = function () { adminDo({ aksi: 'bayar', kode: b.dataset.pay }, b, 'Tandai komisi ' + b.dataset.nama + ' sebesar ' + rp(b.dataset.amt) + ' sudah ditransfer?'); }; });
   $$('[data-toggle]').forEach(function (b) { b.onclick = function () { adminDo({ aksi: 'toggle', kode: b.dataset.toggle }, b, b.dataset.st === 'nonaktif' ? null : 'Nonaktifkan ' + b.dataset.nama + '? Link affiliate-nya berhenti mencatat dan ia tidak bisa masuk.'); }; });
   var fadd = $('#fadd'); if (fadd) fadd.onsubmit = function (e) { e.preventDefault(); adminDo(Object.assign({ aksi: 'tambah' }, formData(fadd)), $('button', fadd)); };
+  var pf = $('#pf'); if (pf) pf.onchange = function () { pesananFilter = pf.value; renderAdmin(); };
+  $$('[data-ps]').forEach(function (b) { b.onclick = function () { adminDo({ aksi: 'pesanan', id: b.dataset.pid, status: b.dataset.ps }, b, b.dataset.ps === 'batal' ? 'Batalkan pesanan ' + b.dataset.pid + '? Komisi affiliate untuk pesanan ini juga dibatalkan.' : (b.dataset.ps === 'lunas' ? 'Tandai pesanan ' + b.dataset.pid + ' LUNAS (pembayaran sudah diterima)?' : null)); }; });
+  var mp = $('#manprod'); if (mp) mp.onchange = function () { var o = mp.selectedOptions[0]; if (o && o.dataset.harga) $('#fman [name=nilai]').value = o.dataset.harga; };
+  var pb = $('#pbaru'); if (pb) pb.onclick = function () { produkEdit = {}; renderAdmin(); $('#pform').scrollIntoView({ behavior: 'smooth' }); };
+  var pbt = $('#pbatal'); if (pbt) pbt.onclick = function () { produkEdit = null; renderAdmin(); };
+  $$('[data-pedit]').forEach(function (b) { b.onclick = function () { produkEdit = D.produk.filter(function (x) { return x.id === b.dataset.pedit; })[0]; renderAdmin(); $('#pform').scrollIntoView({ behavior: 'smooth' }); }; });
+  $$('[data-ptoggle]').forEach(function (b) { b.onclick = function () { adminDo({ aksi: 'produkTampil', id: b.dataset.ptoggle }, b); }; });
+  $$('[data-phapus]').forEach(function (b) { b.onclick = function () { adminDo({ aksi: 'produkHapus', id: b.dataset.phapus }, b, 'Hapus produk ' + b.dataset.nama + '? Riwayat penjualannya tetap tersimpan.'); }; });
+  var vt = $('#vtambah'); if (vt) vt.onclick = function () { $('#vrows').insertAdjacentHTML('beforeend', barisVarian({})); };
+  var vr = $('#vrows'); if (vr) vr.onclick = function (e) { var b = e.target.closest('[data-vhapus]'); if (b) b.closest('tr').remove(); };
+  var fprod = $('#fprod'); if (fprod) fprod.onsubmit = async function (e) {
+    e.preventDefault(); var d = formData(fprod); d.tampil = !!fprod.tampil.checked; d.baru = !produkEdit.id;
+    d.flash_mulai = dariInputWIB(d.flash_mulai); d.flash_akhir = dariInputWIB(d.flash_akhir);
+    d.varian = $$('#vrows tr').map(function (tr) {
+      var o = { id: tr.dataset.vid }; $$('[data-k]', tr).forEach(function (i) { o[i.dataset.k] = i.type === 'checkbox' ? i.checked : i.value.trim(); }); return o;
+    }).filter(function (v) { return v.nama; });
+    var btn = $('button', fprod), ok = false;
+    await busy(btn, async function () {
+      try { var r = await api('adminAction', Object.assign({ token: token(), aksi: 'produk' }, d)); toast(r.pesan); ok = true; } catch (x) { toast(x.message, true); }
+    });
+    if (ok) { produkEdit = null; await routes.admin(true); }
+  };
   var fman = $('#fman'); if (fman) fman.onsubmit = function (e) { e.preventDefault(); adminDo(Object.assign({ aksi: 'manual' }, formData(fman)), $('button', fman)); };
-  var fset = $('#fset'); if (fset) fset.onsubmit = function (e) { e.preventDefault(); var d = formData(fset); d.auto_approve = !!fset.auto_approve.checked; adminDo(Object.assign({ aksi: 'pengaturan' }, d), $('button', fset)); };
+  var fset = $('#fset'); if (fset) fset.onsubmit = function (e) { e.preventDefault(); var d = formData(fset); d.auto_approve = !!fset.auto_approve.checked; d.toko_bawaan = !!fset.toko_bawaan.checked; d.kode_unik = !!fset.kode_unik.checked; d.email_giliran = !!fset.email_giliran.checked; adminDo(Object.assign({ aksi: 'pengaturan' }, d), $('button', fset)); };
   var nk = $('#newkey'); if (nk) nk.onclick = function () { adminDo({ aksi: 'apiKeyBaru' }, nk, 'API key lama tidak akan berlaku lagi. Lanjutkan?'); };
 }
 
 // ---------------------------------------------------------------- TOKO CONTOH (untuk mencoba alur)
-routes['toko-demo'] = function () {
-  var q = new URLSearchParams(location.search);
-  if (q.get('aff_ref')) store.set('aff_track', JSON.stringify({ ref: q.get('aff_ref'), klik: q.get('aff_click') || '', t: Date.now() }));
-  var tr = null; try { tr = JSON.parse(store.get('aff_track') || 'null'); } catch (e) {}
-  var produk = [['Chatbot WhatsApp AI', 450000, '🤖', '#e3edff'], ['Automasi Google Sheet', 250000, '📊', '#ffe9dc'], ['Integrasi Toko Online', 750000, '🔗', '#dff3ff'], ['Kelas Automasi Pemula', 150000, '🎓', '#ece6ff']];
-  app.innerHTML = '<div class="shop-head"><span class="pill" style="background:rgba(255,255,255,.15);color:#fff">Toko contoh</span><div style="display:flex;align-items:center;gap:14px;margin:6px 0 8px"><img src="data:image/webp;base64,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" alt="" style="width:54px;height:54px;border-radius:14px"><h1 style="margin:0">PINTASLAB Store</h1></div><p style="margin:0;opacity:.85">Halaman ini meniru toko online Anda, untuk mencoba alur: klik link → beli → komisi tercatat.</p></div>' +
-    (tr ? '<div class="okbox">Anda datang dari link affiliate <b>' + esc(tr.ref) + '</b>. Pembelian di sini akan tercatat untuknya.</div>'
-        : '<div class="note">Anda datang tanpa link affiliate. Buka dashboard affiliate lalu tekan <b>"Uji link"</b> untuk mencoba.</div>') +
-    '<div class="products">' + produk.map(function (p, i) { return '<div class="prod"><div class="img" style="background:' + p[3] + '">' + p[2] + '</div><b>' + p[0] + '</b><div class="price">' + rp(p[1]) + '</div><button class="btn block" data-buy="' + i + '">Beli sekarang</button></div>'; }).join('') + '</div>' +
-    '<div id="thanks"></div>';
-  $$('[data-buy]').forEach(function (b) {
-    b.onclick = function () {
-      var p = produk[b.dataset.buy], order = 'INV-' + Date.now().toString(36).toUpperCase();
-      busy(b, async function () {
-        var msg;
-        if (tr) {
-          try { var r = await api('conversion', { order_id: order, nilai: p[1], ref: tr.ref, klik: tr.klik }); msg = r.status === 'ditolak' ? 'Penjualan tercatat untuk <b>' + esc(r.kode) + '</b> tetapi <b>tanpa komisi</b>: ' + esc(r.catatan) + '.' : 'Komisi ' + rp(r.komisi) + ' tercatat untuk <b>' + esc(r.kode) + '</b> (status: menunggu verifikasi admin).'; }
-          catch (e) { msg = 'Penjualan tidak tercatat: ' + esc(e.message); }
-        } else msg = 'Tanpa affiliate, tidak ada komisi.';
-        $('#thanks').innerHTML = '<div class="card" style="margin-top:18px"><h2>✅ Terima kasih atas pesanan Anda!</h2><p>No. order <b>' + order + '</b> — ' + p[0] + ' (' + rp(p[1]) + ').</p><p class="muted">' + msg + '</p>' +
-          (token() ? '<a class="btn ghost" href="#/' + (role().affiliate ? 'dashboard' : 'admin') + '">Lihat di dashboard →</a>' : '') + '</div>';
-        $('#thanks').scrollIntoView({ behavior: 'smooth' });
-      });
-    };
-  });
+// ---------------------------------------------------------------- HALAMAN PEMBELI (toko)
+function refAktif() { try { var t = JSON.parse(store.get('aff_track') || 'null'); return t && t.ref ? t : null; } catch (e) { return null; } }
+function produkToko() { return (settings.produk || []); }
+function cariProduk(id) { id = String(id || '').toUpperCase(); return produkToko().filter(function (x) { return x.id === id; })[0]; }
+function bagianRute(n) { return decodeURIComponent((location.hash.replace(/^#\/?/, '').split('/')[n] || '')); }
+async function segarkanProduk() { try { var c = await api('config'); applySettings(c.settings); } catch (e) {} }
+function catatanRef() { var r = refAktif(); return r ? '<div class="refnote">🎟️ Kode referral <b>' + esc(r.ref) + '</b> aktif</div>' : ''; }
+
+routes.toko = async function () {
+  if (!produkToko().length) { loading('Memuat produk…'); await segarkanProduk(); }
+  var list = produkToko();
+  app.innerHTML = '<div class="store-hero"><div><span class="pill" style="background:rgba(255,255,255,.12);color:#cfe0ff">' + esc(settings.site_name) + ' Store</span>' +
+    '<h1>Solusi automasi untuk bisnis Anda</h1><p>Pilih layanan, isi form pesanan, lalu konfirmasi lewat WhatsApp. Tim kami segera memproses pesanan Anda.</p>' + catatanRef() + '</div>' +
+    '<img src="data:image/webp;base64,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" alt=""></div>' +
+    (function () {
+      var fl = list.filter(function (x) { return x.flash && x.flash.status === 'aktif'; });
+      if (!fl.length) return '';
+      var akhir = Math.min.apply(null, fl.map(function (x) { return x.flash.akhir; })), w = sisaWaktu(akhir - sekarang());
+      return '<div class="fsec"><div><h2>⚡ Flash Sale sedang berlangsung</h2><p>' + fl.map(function (x) { return esc(x.nama); }).join(', ') + '. Harga spesial terbatas waktu!</p></div>' +
+        '<div class="cdbox" data-cdbox="' + akhir + '"><span>' + w.d + '<small>HARI</small></span><i>:</i><span>' + w.h + '<small>JAM</small></span><i>:</i><span>' + w.m + '<small>MENIT</small></span><i>:</i><span>' + w.s + '<small>DETIK</small></span></div></div>';
+    })() +
+    (list.length ? '<div class="pgrid">' + list.map(function (x) {
+      return '<div class="pcard">' + produkTile(x) + stripFlash(x) + '<div class="pbody"><b>' + esc(x.nama) + '</b>' + hrgHtml(x, { mulai: x.mulai_dari }) +
+        (x.deskripsi ? '<p class="pdesc">' + esc(x.deskripsi) + '</p>' : '') +
+        '<div class="pact"><a class="btn ghost sm" href="#/produk/' + esc(x.id) + '">Lihat detail</a><a class="btn orange sm" href="#/pesan/' + esc(x.id) + '">Pesan</a></div></div></div>';
+    }).join('') + '</div>' : '<div class="card">' + empty('📦', 'Belum ada produk yang tersedia.') + '</div>');
+};
+routes['toko-demo'] = function () { go(''); };
+routes[''] = function () { return routes.toko(); };
+
+function pilihVarianHtml(x, vid) {
+  if (!x.varian || !x.varian.length) return '';
+  return '<div class="vlbl">Pilih varian</div><div class="vpills">' + x.varian.map(function (v) {
+    return '<button type="button" class="vpill' + (v.id === vid ? ' on' : '') + '" data-v="' + esc(v.id) + '"><b>' + esc(v.nama) + '</b>' + hrgHtml(v) + '</button>';
+  }).join('') + '</div>';
+}
+function opsiTerpilih(x, vid) {
+  if (!x.varian || !x.varian.length) return { id: '', nama: '', harga_jual: x.harga_jual, harga_coret: x.harga_coret, tipe: x.tipe };
+  return x.varian.filter(function (v) { return v.id === vid; })[0] || null;
+}
+routes.produk = async function () {
+  var id = bagianRute(1), x = cariProduk(id);
+  if (!x) { loading('Memuat produk…'); await segarkanProduk(); x = cariProduk(id); }
+  if (!x) { app.innerHTML = '<a class="back" href="#/toko">← Semua produk</a><div class="card">' + empty('🔍', 'Produk tidak ditemukan.') + '</div>'; return; }
+  var vid = bagianRute(2).toUpperCase() || (x.varian && x.varian.length ? x.varian.slice().sort(function (a, b) { return a.harga_jual - b.harga_jual; })[0].id : '');
+  function gambar() {
+    var o = opsiTerpilih(x, vid);
+    app.innerHTML = '<a class="back" href="#/toko">← Semua produk</a>' +
+      '<div class="card pdetail">' + produkTile(x) + '<div class="pinfo">' + bannerFlash(x) + '<span class="pill">' + esc(settings.site_name) + '</span><h1>' + esc(x.nama) + '</h1>' +
+      '<div class="bigprice">' + hrgHtml(o || x, { mulai: !o && x.mulai_dari }) + '</div>' + (x.deskripsi ? '<p style="font-size:16px;margin:0">' + esc(x.deskripsi) + '</p>' : '') +
+      pilihVarianHtml(x, vid) +
+      '<div class="steps3"><div><i>1</i>Isi form pesanan (nama & WhatsApp)</div><div><i>2</i>Konfirmasi & instruksi pembayaran lewat WhatsApp</div><div><i>3</i>Pesanan diproses oleh tim ' + esc(settings.site_name) + '</div></div>' +
+      '<a class="btn orange lg" href="#/pesan/' + esc(x.id) + (vid ? '/' + esc(vid) : '') + '">Pesan sekarang</a>' + (refAktif() ? '<div class="small muted" style="margin-top:12px">🎟️ Kode referral ' + esc(refAktif().ref) + ' akan dipakai otomatis.</div>' : '') +
+      '</div></div>';
+    $$('[data-v]').forEach(function (b) { b.onclick = function () { vid = b.dataset.v; gambar(); }; });
+  }
+  gambar();
+};
+
+routes.pesan = async function () {
+  var id = bagianRute(1), x = cariProduk(id);
+  if (!x) { loading('Memuat…'); await segarkanProduk(); x = cariProduk(id); }
+  if (!x) return go('toko');
+  var r = refAktif(), vid = bagianRute(2).toUpperCase();
+  if (x.varian && x.varian.length && !opsiTerpilih(x, vid)) vid = x.varian.slice().sort(function (a, b) { return a.harga_jual - b.harga_jual; })[0].id;
+  app.innerHTML = '<a class="back" href="#/produk/' + esc(x.id) + '">← Kembali ke produk</a><h1>Form pesanan</h1><p class="sub">Isi data Anda. Konfirmasi dan pembayaran dilakukan lewat WhatsApp.</p>' +
+    '<div class="checkout"><form class="card" id="fpesan" novalidate><div class="err hidden" id="err"></div>' +
+      '<div id="vwrap">' + pilihVarianHtml(x, vid) + '</div>' +
+      '<label>Nama lengkap<input name="nama" required maxlength="80" autocomplete="name"></label>' +
+      '<label>No. WhatsApp<input name="wa" required type="tel" inputmode="tel" maxlength="20" placeholder="08xxxxxxxxxx" autocomplete="tel"></label>' +
+      '<label>Email <span class="opt">(opsional)</span><input name="email" type="email" autocomplete="email"></label>' +
+      '<label>Jumlah<div class="qty"><button type="button" data-q="-1">−</button><input name="jumlah" type="number" min="1" max="99" value="1"><button type="button" data-q="1">+</button></div></label>' +
+      '<label>Catatan untuk kami <span class="opt">(opsional)</span><textarea name="catatan" maxlength="300" placeholder="Contoh: kebutuhan bisnis Anda, waktu yang nyaman dihubungi"></textarea></label>' +
+      '<label>Kode referral <span class="opt">(opsional)</span><input name="ref" maxlength="16" style="text-transform:uppercase" value="' + esc(r ? r.ref : '') + '"' + (r ? ' readonly' : '') + ' placeholder="Jika ada"></label>' +
+      '<input class="hp" name="website" tabindex="-1" autocomplete="off">' +
+      '<button class="btn orange lg block">Buat pesanan</button><p class="tiny muted" style="margin:10px 0 0;text-align:center">Belum ada pembayaran di tahap ini.</p></form>' +
+    '<div class="card ringkas" id="ringkas"></div></div>';
+  var f = $('#fpesan'), qi = f.jumlah;
+  function upd() {
+    var q = Math.min(99, Math.max(1, Math.floor(Number(qi.value) || 1))); qi.value = q;
+    var o = opsiTerpilih(x, vid);
+    $('#ringkas').innerHTML = (x.flash && x.flash.status === 'aktif' ? stripFlash(x).replace('class="fstrip"', 'class="fstrip" style="border-radius:10px;margin:-4px 0 12px"') : '') +
+      '<h3>Ringkasan</h3><div class="prow" style="margin-bottom:10px">' + produkTile(x, 'pthumb') + '<div><b>' + esc(x.nama) + '</b>' + (o && o.nama ? '<div class="tiny muted">Varian: ' + esc(o.nama) + '</div>' : '') + '</div></div>' +
+      '<div class="row"><span>Harga</span>' + hrgHtml(o) + '</div><div class="row"><span>Jumlah</span><span>' + q + '</span></div>' +
+      (o.harga_coret ? '<div class="row" style="color:#16a34a"><span>Hemat</span><span>' + rp((o.harga_coret - o.harga_jual) * q) + '</span></div>' : '') +
+      '<div class="row tot"><span>Total</span><span>' + rp(q * o.harga_jual) + '</span></div>' + (r ? '<div class="small muted" style="margin-top:8px">🎟️ Referral: ' + esc(r.ref) + '</div>' : '');
+  }
+  function ikatVarian() { $$('#vwrap [data-v]').forEach(function (b) { b.onclick = function () { vid = b.dataset.v; $('#vwrap').innerHTML = pilihVarianHtml(x, vid); ikatVarian(); upd(); }; }); }
+  ikatVarian(); upd();
+  qi.oninput = upd;
+  $$('[data-q]', f).forEach(function (b) { b.onclick = function () { qi.value = Number(qi.value || 1) + Number(b.dataset.q); upd(); }; });
+  f.onsubmit = async function (e) {
+    e.preventDefault(); var d = formData(f), err = $('#err');
+    function salah(m) { err.textContent = m; err.classList.remove('hidden'); err.scrollIntoView({ block: 'center' }); }
+    if (d.nama.length < 2) return salah('Nama wajib diisi.');
+    if (d.wa.replace(/\D/g, '').length < 9) return salah('Nomor WhatsApp tidak valid.');
+    err.classList.add('hidden');
+    await busy($('button.block', f), async function () {
+      try {
+        var res = await api('buatPesanan', Object.assign(d, { produk: x.id, varian: vid, klik: r ? r.klik : '' }));
+        store.set('aff_last_order', res.pesanan.id);
+        go('pesanan/' + res.pesanan.id);
+      } catch (x2) { salah(x2.message); }
+    });
+  };
+};
+
+var STATUS_PESANAN = { baru: ['Menunggu pembayaran', 'st-baru'], lunas: ['Lunas · sedang diproses', 'st-lunas'], batal: ['Dibatalkan', 'st-batal'] };
+function teksWA(o) {
+  return 'Halo ' + o.site_name + ', saya sudah membuat pesanan:\n' +
+    'No. pesanan: ' + o.id + '\nProduk: ' + o.nama_produk + ' × ' + o.jumlah + '\nTotal pembayaran: ' + rp(o.total_bayar || o.total) + '\nNama: ' + o.nama + '\n\nMohon info pembayarannya. Terima kasih.';
+}
+function tombolSalin(teks, label) { return '<button class="copyico" title="' + esc(label || 'Salin') + '" aria-label="' + esc(label || 'Salin') + '" data-copy="' + esc(teks) + '">' + IKON_SALIN + '</button>'; }
+function kotakBayar(o) {
+  var rek = (o.toko.rekening || []);
+  return '<div class="paybox"><h3>Langkah berikutnya</h3>' +
+    '<p class="pinfo">' + esc(o.toko.info_pembayaran || 'Admin kami akan menghubungi Anda lewat WhatsApp untuk instruksi pembayaran.') + '</p>' +
+    (rek.length ? '<div class="rekrows">' + rek.map(function (r) {
+      return '<div class="rekrow"><div class="bank">' + esc(r.bank) + (r.keterangan ? ' <span class="ket">· ' + esc(r.keterangan) + '</span>' : '') + '</div>' +
+        '<div class="copyline">' + tombolSalin(String(r.nomor).replace(/[\s.-]/g, ''), 'Salin nomor ' + r.bank) + '<span class="no">' + esc(r.nomor) + '</span></div>' +
+        (r.atas_nama ? '<div class="an">a.n. ' + esc(r.atas_nama) + '</div>' : '') + '</div>';
+    }).join('') + '</div>' : '') + '</div>';
+}
+routes.pesanan = async function () {
+  var id = bagianRute(1);
+  loading('Memuat pesanan…');
+  var o;
+  try { o = (await api('cekPesanan', { id: id })).pesanan; }
+  catch (e) { app.innerHTML = '<div class="card thanks">' + empty('🔍', e.message) + '<a class="btn" href="#/cek">Cek nomor lain</a></div>'; return; }
+  var st = STATUS_PESANAN[o.status] || [o.status, 'st-baru'], wa = o.toko.wa_admin;
+  var baru = store.get('aff_last_order') === o.id && o.status === 'baru';
+  app.innerHTML = '<div class="card thanks">' +
+    (baru ? '<div class="ok">✓</div><h1>Pesanan berhasil dibuat!</h1><p class="sub" style="margin:4px 0 16px">Terima kasih, ' + esc(o.nama) + '. Simpan nomor pesanan Anda.</p>'
+          : '<h1>Status pesanan</h1>') +
+    '<div class="lbl">Nomor pesanan</div><div class="orderno">' + esc(o.id) + '</div><button class="btn ghost sm" style="margin-top:8px" data-copy="' + esc(o.id) + '">Salin nomor</button>' +
+    '<div class="ringkas" style="text-align:left;margin-top:18px"><div class="row"><span>Produk</span><span>' + esc(o.nama_produk) + ' × ' + o.jumlah + '</span></div>' +
+    '<div class="row"><span>Status</span><span class="badge ' + st[1] + '">' + st[0] + '</span></div><div class="row"><span>Total</span><span>' + rp(o.total) + '</span></div>' +
+    (o.kode_unik ? '<div class="row kode"><span>Kode unik</span><span>+' + o.kode_unik + '</span></div>' : '') +
+    '<div class="row bayar"><span>Total pembayaran</span><span class="copyline">' + tombolSalin(String(Math.round(o.total_bayar || o.total)), 'Salin total pembayaran') + '<span>' + rp(o.total_bayar || o.total) + '</span></span></div></div>' +
+    (o.kode_unik && o.status === 'baru' ? '<p class="tiny muted" style="margin:6px 0 0">Transfer tepat <b>' + rp(o.total_bayar) + '</b> (termasuk kode unik ' + o.kode_unik + ') agar pembayaran mudah dicek.</p>' : '') +
+    (o.status === 'baru' ? kotakBayar(o) +
+      (wa ? '<a class="btn wa lg block" target="_blank" rel="noopener" href="https://wa.me/' + esc(wa) + '?text=' + encodeURIComponent(teksWA(o)) + '">💬 Konfirmasi via WhatsApp</a>'
+          : '<p class="small muted">Admin akan menghubungi nomor WhatsApp Anda.</p>') : '') +
+    (o.status === 'lunas' ? '<div class="okbox" style="margin-top:16px">Pembayaran sudah kami terima. Tim kami sedang memproses pesanan Anda.</div>' : '') +
+    (o.status === 'batal' ? '<div class="err" style="margin-top:16px">Pesanan ini dibatalkan. Hubungi kami jika ada pertanyaan.</div>' : '') +
+    '<div class="acts" style="justify-content:center;margin-top:16px"><button class="btn ghost" id="reload">↻ Perbarui status</button><a class="btn ghost" href="#/toko">Lihat produk lain</a></div>' +
+    '<p class="tiny muted" style="margin-top:14px">Cek status kapan saja di menu <b>Cek pesanan</b> dengan nomor di atas.</p></div>';
+  $('#reload').onclick = function () { routes.pesanan(); };
+};
+
+routes.cek = function () {
+  var last = store.get('aff_last_order') || '';
+  app.innerHTML = '<section class="auth"><div class="card"><h1>Cek pesanan</h1><p class="sub">Masukkan nomor pesanan Anda (contoh: PL-261213-ABCDE).</p>' +
+    '<form id="fcek"><label>Nomor pesanan<input name="id" required style="text-transform:uppercase" value="' + esc(last) + '" placeholder="PL-…"></label><button class="btn block lg">Cek status</button></form></div></section>';
+  $('#fcek').onsubmit = function (e) { e.preventDefault(); var v = this.id.value.trim().toUpperCase(); if (v) go('pesanan/' + v); };
 };
 
 // ---------------------------------------------------------------- LINK AFFILIATE (?ref=KODE)
+// Simpan kode affiliate yang dibawa dari link (aff_ref & aff_click), lalu rapikan alamat
+function simpanRef() {
+  var q = new URLSearchParams(location.search);
+  if (!q.get('aff_ref')) return;
+  store.set('aff_track', JSON.stringify({ ref: q.get('aff_ref'), klik: q.get('aff_click') || '', t: Date.now() }));
+  try { history.replaceState(null, '', pageBase() + location.hash); } catch (e) {}
+}
 function visitorId() {
   var v = store.get('aff_vid');
   if (!v) { v = Date.now().toString(36) + Math.random().toString(36).slice(2, 8); store.set('aff_vid', v); }
   return v;
 }
-async function handleRef(ref, to) {
+async function handleRef(ref, to, produkId) {
   app.innerHTML = '<div class="loading"><span class="spin"></span><div><b>Mengarahkan ke toko…</b><br><span class="small">Kode affiliate: ' + esc(ref.toUpperCase()) + '</span></div></div>';
   document.querySelector('header').classList.add('hidden');
   var done = false;
   var fallback = setTimeout(function () { if (!done && C.URL_TOKO_CADANGAN) location.replace(C.URL_TOKO_CADANGAN); }, 8000);
   try {
-    var r = await api('trackClick', { ref: ref, to: to || '', sumber: document.referrer, ua: navigator.userAgent, pengunjung: visitorId() });
+    var r = await api('trackClick', { ref: ref, to: to || '', produk: produkId || '', base: pageBase(), sumber: document.referrer, ua: navigator.userAgent, pengunjung: visitorId() });
     done = true; clearTimeout(fallback);
-    if (DEMO && r.target.indexOf(pageBase()) === 0) {
+    if (r.target.indexOf(pageBase()) === 0) {   // toko bawaan di web ini: tanpa memuat ulang halaman
       history.replaceState(null, '', r.target.slice(location.origin.length));
       document.querySelector('header').classList.remove('hidden');
-      toast('Klik tercatat untuk ' + (r.kode || ref.toUpperCase()));
+      simpanRef();
+      if (DEMO) toast('Klik tercatat untuk ' + (r.kode || ref.toUpperCase()));
       return route();
     }
     location.replace(r.target);
@@ -1218,14 +1933,14 @@ document.addEventListener('click', function (e) {
   var c = e.target.closest('[data-copy]'); if (c) return copy(c.dataset.copy, c);
   var t = e.target.closest('[data-test]');
   if (t) {
-    if (DEMO) { history.pushState(null, '', pageBase() + '?ref=' + t.dataset.test); return handleRef(t.dataset.test, ''); }
-    return window.open(affLink(t.dataset.test), '_blank');
+    if (DEMO) { history.pushState(null, '', pageBase() + '?ref=' + t.dataset.test + (t.dataset.p ? '&p=' + t.dataset.p : '')); return handleRef(t.dataset.test, '', t.dataset.p); }
+    return window.open(t.dataset.p ? produkLink(t.dataset.test, t.dataset.p) : affLink(t.dataset.test), '_blank');
   }
   var d = e.target.closest('[data-demo]');
   if (d) {
     var v = d.dataset.demo;
     if (v === 'reset') { store.del('aff_demo_db'); store.del('aff_track'); clearSession(); location.hash = '#/'; location.reload(); return; }
-    if (v === 'toko') { history.replaceState(null, '', pageBase() + '#/toko-demo'); return route(); }
+    if (v === 'toko') { history.replaceState(null, '', pageBase() + '#/'); return route(); }
     (async function () {
       demoDB.remove('otp', v);
       var r1 = await api('requestOtp', { email: v, tujuan: 'masuk' });
@@ -1242,7 +1957,8 @@ window.addEventListener('hashchange', route);
 (async function init() {
   if (DEMO) setupDemo();
   var q = new URLSearchParams(location.search);
-  if (q.get('ref')) return handleRef(q.get('ref'), q.get('to'));
+  if (q.get('ref')) return handleRef(q.get('ref'), q.get('to'), q.get('p'));
+  simpanRef();
   try { var c = await api('config'); applySettings(c.settings); } catch (e) { /* tetap jalan */ }
   route();
 })();
