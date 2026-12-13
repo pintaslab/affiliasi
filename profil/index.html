@@ -35,6 +35,21 @@ h2{font-size:clamp(28px,3.6vw,40px)}
 section{padding:78px 0}
 .sec-head{text-align:center;max-width:720px;margin:0 auto 40px}.sec-head p{margin:12px auto 0}
 svg.ic{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* efek hover: sedikit terangkat / membesar */
+.btn{transition:transform .2s ease,box-shadow .2s ease,background .15s ease}
+.btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 12px 26px rgba(0,10,40,.35)}
+.btn:active{transform:scale(.99)}
+nav.menu a,.chatwa,.svc article,.adv div,.vs>div,.duo a,.faq details,.fl,.contact span,footer nav a,.trust span,.brand img{transition:transform .2s ease,box-shadow .2s ease,background .15s ease}
+nav.menu a:hover{transform:translateY(-1px)}
+.chatwa:hover{transform:translateY(-2px) scale(1.08)}
+.svc article:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 24px 50px rgba(0,10,40,.45)}
+.adv div:hover{transform:translateY(-4px) scale(1.02);background:rgba(255,255,255,.1);box-shadow:0 16px 36px rgba(0,10,40,.35)}
+.vs>div:hover{transform:translateY(-3px)}
+.duo a:hover{transform:translateY(-4px) scale(1.015);box-shadow:0 20px 44px rgba(0,10,40,.4)}
+.faq details:hover{transform:translateX(4px)}
+.fl.on:hover{transform:translateX(-4px) scale(1.02)}
+footer nav a:hover{transform:translateY(-1px)}
+.brand:hover img{transform:rotate(-6deg) scale(1.06)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -51,6 +66,8 @@ nav.menu{display:flex;gap:4px;margin-left:auto}
 nav.menu a{text-decoration:none;color:#cfdbff;font-weight:600;font-size:14.5px;padding:8px 12px;border-radius:10px}
 nav.menu a:hover,nav.menu a.on{background:rgba(90,150,255,.16);color:#fff}
 .chatwa{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#1fae54;color:#fff;box-shadow:0 0 0 3px rgba(31,174,84,.22)}.chatwa:hover{background:#178f45}
+.hsbtn{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.25);color:#fff;padding:9px;transition:transform .2s,background .2s}.hsbtn:hover{transform:translateY(-2px);background:rgba(255,255,255,.08)}
+.hsbtn svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 .chatwa svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .hact{display:flex;gap:8px;align-items:center}
 .burger{display:none;background:none;border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:10px;width:42px;height:42px;cursor:pointer}
@@ -64,6 +81,7 @@ nav.menu a:hover,nav.menu a.on{background:rgba(90,150,255,.16);color:#fff}
     <a href="../#/">Produk</a><a href="#beranda" class="on">Profil</a><a href="../#/cek">Cek pesanan</a><a href="../#/affiliate">Affiliate</a>
   </nav>
   <div class="hact">
+    <a class="hsbtn" href="../#/cari/" title="Cari produk" aria-label="Cari produk"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg></a>
     <a class="chatwa" data-wa="Halo PINTASLAB, saya ingin konsultasi tentang automasi." target="_blank" rel="noopener" title="Chat admin via WhatsApp" aria-label="Chat admin via WhatsApp" href="#kontak"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 9.5c.3 2.4 2.6 4.7 5 5l1.2-1.2 1.8.9-.4 1.6c-3.6.4-8-4-7.6-7.6l1.6-.4.9 1.8z" fill="currentColor" stroke="none"/></svg></a>
     <button class="burger" id="burger" aria-label="Buka menu"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
@@ -177,12 +195,16 @@ nav.menu a:hover,nav.menu a.on{background:rgba(90,150,255,.16);color:#fff}
 <!-- ===== Cara kerja ===== -->
 <style>
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative}
-.steps::before{content:"";position:absolute;left:12%;right:12%;top:34px;height:2px;background:repeating-linear-gradient(90deg,#4ea8ff 0 10px,transparent 10px 18px);opacity:.6}
+.steps::before{content:"";position:absolute;left:12%;right:12%;top:34px;height:2px;background:repeating-linear-gradient(90deg,#4ea8ff 0 10px,transparent 10px 18px);background-size:36px 2px;opacity:.8;animation:alir 1.2s linear infinite}
+@keyframes alir{to{background-position:36px 0}}
+.steps .n{transition:transform .2s ease,box-shadow .2s ease}.steps div:hover .n{transform:translateY(-4px) scale(1.08);box-shadow:0 0 34px rgba(60,160,255,.6)}
 .steps div{position:relative;text-align:center;padding:0 8px}
 .steps .n{width:68px;height:68px;margin:0 auto 14px;border-radius:20px;display:grid;place-items:center;font-size:24px;font-weight:800;color:#fff;background:#0b1736;border:1px solid rgba(110,170,255,.5);box-shadow:0 0 24px rgba(60,160,255,.35)}
 .steps div:last-child .n{border-color:rgba(255,130,60,.6);box-shadow:0 0 24px rgba(255,122,47,.4)}
 .steps h3{font-size:18px;margin-bottom:6px}.steps p{color:var(--soft);font-size:14.5px;margin:0}
-@media(max-width:800px){.steps{grid-template-columns:1fr 1fr;row-gap:30px}.steps::before{display:none}}
+@media(max-width:800px){.steps{grid-template-columns:1fr;row-gap:22px}.steps::before{left:34px;right:auto;top:34px;bottom:34px;width:2px;height:auto;background:repeating-linear-gradient(180deg,#4ea8ff 0 10px,transparent 10px 18px);background-size:2px 36px;animation:alirv 1.2s linear infinite}
+  @keyframes alirv{to{background-position:0 36px}}
+  .steps div{display:grid;grid-template-columns:68px 1fr;column-gap:16px;text-align:left;padding:0}.steps .n{grid-row:span 2;margin:0}.steps h3{align-self:end}}
 </style>
 <section id="cara-kerja"><div class="wrap">
   <div class="sec-head"><span class="eyebrow">Cara kerja</span><h2 style="margin-top:14px">Dari konsultasi sampai berjalan</h2></div>
@@ -200,6 +222,10 @@ nav.menu a:hover,nav.menu a.on{background:rgba(90,150,255,.16);color:#fff}
 .flow{display:grid;gap:12px}
 .fl{display:flex;align-items:center;gap:14px;background:#fff;color:var(--ink);border-radius:14px;padding:12px 16px;box-shadow:0 10px 26px rgba(0,10,40,.3);opacity:.35;transform:translateX(8px);transition:opacity .4s,transform .4s}
 .fl.on{opacity:1;transform:none}
+.flow{position:relative}
+.flow::before{content:"";position:absolute;left:35px;top:24px;bottom:56px;width:2px;background:repeating-linear-gradient(180deg,#4ea8ff 0 8px,transparent 8px 14px);background-size:2px 28px;animation:alirv2 1s linear infinite;opacity:.8}
+@keyframes alirv2{to{background-position:0 28px}}
+.fl{position:relative}
 .fl i{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:18px;flex:none}
 .fl b{display:block;font-size:14.5px}.fl span{font-size:13px;color:var(--mut)}
 .fl .t{margin-left:auto;font-size:12px;color:#16a34a;font-weight:700;white-space:nowrap}
