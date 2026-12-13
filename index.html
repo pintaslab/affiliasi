@@ -459,6 +459,7 @@ footer{border-top:1px solid rgba(120,170,255,.15);color:#8fa3cf}
 .flow::before{content:"";position:absolute;left:10%;right:10%;top:56px;height:2px;
   background:repeating-linear-gradient(90deg,#4ea8ff 0 10px,transparent 10px 18px);background-size:36px 2px;animation:flow 1.2s linear infinite;opacity:.8}
 @keyframes flow{to{background-position:36px 0}}
+@keyframes flowv{to{background-position:0 36px}}
 .flow div{position:relative;text-align:center;color:#dbe5ff;font-size:13px}
 .flow i{display:grid;place-items:center;width:62px;height:62px;margin:0 auto 10px;border-radius:18px;background:#0b1736;border:1px solid rgba(110,170,255,.45);box-shadow:0 0 22px rgba(60,160,255,.35)}
 .flow i svg{width:28px;height:28px;stroke:#5cc8ff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -467,7 +468,7 @@ footer{border-top:1px solid rgba(120,170,255,.15);color:#8fa3cf}
 .flow-head{margin:0 0 14px}.flow-head p{margin:4px 0 0;color:#a9b8da}
 @media(prefers-reduced-motion:reduce){.flow::before{animation:none}}
 @media(max-width:820px){
-  .flow{grid-template-columns:1fr;gap:14px;text-align:left}.flow::before{left:52px;right:auto;top:40px;bottom:40px;width:2px;height:auto;background:repeating-linear-gradient(180deg,#4ea8ff 0 10px,transparent 10px 18px)}
+  .flow{grid-template-columns:1fr;gap:14px;text-align:left}.flow::before{left:52px;right:auto;top:40px;bottom:40px;width:2px;height:auto;background:repeating-linear-gradient(180deg,#4ea8ff 0 10px,transparent 10px 18px);background-size:2px 36px;animation:flowv 1.2s linear infinite}
   .flow div{display:grid;grid-template-columns:62px 1fr;gap:14px;align-items:center;text-align:left}.flow i{margin:0}
   .hero{grid-template-columns:1fr;gap:10px;padding:30px 22px}.hero h1{font-size:32px}.hero .mock{width:100%}.hero-logo{width:200px}
   .steps,.grid2{grid-template-columns:1fr}.feat{grid-template-columns:1fr 1fr}
