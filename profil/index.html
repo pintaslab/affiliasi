@@ -348,8 +348,38 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}footer a{text-decoration:none;co
     document.getElementById('wa-catatan').textContent = contoh ? 'Pratinjau: nomor contoh. Di web asli otomatis memakai nomor WhatsApp admin dari pengaturan.' : '';
   };
   if (siapAPI) fetch(C.API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'config' }) })
-    .then(r => r.json()).then(j => pasangWA(j.settings && j.settings.toko && j.settings.toko.wa_admin)).catch(() => pasangWA(''));
+    .then(r => r.json()).then(j => { pasangWA(j.settings && j.settings.toko && j.settings.toko.wa_admin); pasangPixel(j.settings && j.settings.pixel); }).catch(() => pasangWA(''));
   else pasangWA('628123456789', true);
+  // Pixel iklan (sama dengan pengaturan toko): PageView + Contact saat klik WhatsApp / Konsultasi
+  function pasangPixel(px) {
+    if (!px || !(px.meta || px.tiktok || px.ga4)) return;
+    if (px.meta) {
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('set', 'autoConfig', false, px.meta); fbq('init', px.meta); fbq('trackSingle', px.meta, 'PageView');
+    }
+    if (px.tiktok) {
+      !function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"];ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e};ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{};ttq._i[e]=[];ttq._i[e]._u=r;ttq._t=ttq._t||{};ttq._t[e]=+new Date;ttq._o=ttq._o||{};ttq._o[e]=n||{};n=d.createElement("script");n.type="text/javascript";n.async=!0;n.src=r+"?sdkid="+e+"&lib="+t;e=d.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)}}(window,document,'ttq');
+      ttq.load(px.tiktok); ttq.instance(px.tiktok).page();
+    }
+    if (px.ga4) {
+      window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+      const g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + px.ga4; document.head.appendChild(g);
+      gtag('js', new Date()); gtag('config', px.ga4);
+    }
+    document.addEventListener('click', e => {
+      const a = e.target.closest && e.target.closest('a[data-wa]'); if (!a) return;
+      if (px.meta) fbq('trackSingle', px.meta, 'Contact', { lokasi: 'profil' });
+      if (px.tiktok) ttq.instance(px.tiktok).track('Contact', { description: 'profil' });
+      if (px.ga4) gtag('event', 'contact', { method: 'whatsapp', lokasi: 'profil' });
+    }, true);
+    if (px.notice && !localStorage.getItem('aff_px_ok')) {
+      const n = document.createElement('div');
+      n.style.cssText = 'position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;width:min(640px,calc(100% - 24px));display:flex;gap:12px;align-items:center;background:#0b1736;color:#dbe5ff;border:1px solid rgba(120,170,255,.3);border-radius:14px;padding:12px 14px;font:13px/1.4 inherit;box-shadow:0 14px 40px rgba(0,0,0,.4)';
+      n.innerHTML = '<span>🍪 Kami memakai cookie dan pixel iklan (Meta, TikTok, Google) untuk mengukur serta meningkatkan iklan kami.</span><button class="btn" style="padding:8px 14px;flex:none">Mengerti</button>';
+      n.querySelector('button').onclick = () => { localStorage.setItem('aff_px_ok', '1'); n.remove(); };
+      document.body.appendChild(n);
+    }
+  }
 function rataBrand() {   // lebar subjudul = lebar judul PINTASLAB
   document.querySelectorAll('.brand').forEach(function (br) {
     var t = br.querySelector('b'), s = br.querySelector('small');

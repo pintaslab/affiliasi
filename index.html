@@ -348,6 +348,20 @@ mark.sorot{background:#fff1b8;color:inherit;border-radius:3px;padding:0 1px}
 .ukuran{display:flex;gap:14px;flex-wrap:wrap;background:#f0f7ff;border:1px solid #cfe0fb;border-radius:12px;padding:12px 14px;font-size:13px;color:#24406e;margin-bottom:6px}
 .ukuran b{color:#0b1736}
 @media(max-width:700px){.bnrow{grid-template-columns:1fr}.bnrow .f{grid-template-columns:1fr}.bnrow .tools{flex-direction:row;justify-content:flex-end}}
+/* pixel: pemberitahuan privasi & log pratinjau */
+.pxnote{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;width:min(640px,calc(100% - 24px));display:flex;gap:12px;align-items:center;background:#0b1736;color:#dbe5ff;border:1px solid rgba(120,170,255,.3);border-radius:14px;padding:12px 14px;font-size:13px;box-shadow:0 14px 40px rgba(0,0,0,.4);animation:turun .25s ease-out}
+.pxnote button{flex:none}
+.pxlog{position:fixed;left:12px;bottom:12px;z-index:55;width:330px;max-width:calc(100% - 24px);background:rgba(7,16,42,.96);color:#dbe5ff;border:1px solid rgba(120,170,255,.35);border-radius:14px;font:12px/1.4 ui-monospace,Menlo,monospace;box-shadow:0 12px 34px rgba(0,0,0,.45)}
+.pxlog h4{margin:0;padding:8px 12px;font:700 12.5px/1.2 inherit;display:flex;justify-content:space-between;align-items:center;cursor:pointer;border-bottom:1px solid rgba(120,170,255,.2)}
+.pxlog h4 span{font-weight:400;color:#8aa3d6}
+.pxlog ol{list-style:none;margin:0;padding:6px 8px;max-height:230px;overflow:auto}.pxlog.tutup ol{display:none}.pxlog.tutup h4{border:0;gap:6px}.pxlog.tutup{width:auto;max-width:calc(100% - 24px)}.pxlog h4 span{margin-left:8px}
+.pxlog li{padding:4px 4px;border-bottom:1px dashed rgba(120,170,255,.12);display:flex;gap:6px;align-items:baseline;animation:turun .2s}
+.pxlog li b{color:#fff}.pxlog li i{font-style:normal;color:#8aa3d6;margin-left:auto;white-space:nowrap}
+.pxb{font-size:10px;font-weight:800;border-radius:5px;padding:1px 5px;color:#fff;flex:none}.pxb.meta{background:#1877f2}.pxb.tiktok{background:#111;border:1px solid #25f4ee}.pxb.google{background:#ea8600}.pxb.server{background:#16a34a}
+@media(max-width:640px){.pxlog{width:calc(100% - 24px);bottom:8px}.pxlog ol{max-height:150px}}
+.pxbox{border:1px dashed #b9c8e4;border-radius:14px;padding:16px 16px 6px;margin:0 0 16px;background:#f8fbff}
+.evchk{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 12px}.evchk label{display:flex;gap:6px;align-items:center;margin:0;font-size:13px;font-weight:500}.evchk input{width:16px;height:16px;margin:0}
+.pxsrv{display:inline-block;font-size:11px;font-weight:700;border-radius:99px;padding:1px 8px;margin-left:6px;background:#dcfce7;color:#166534}.pxsrv.no{background:#f1f5f9;color:#64748b}
 .fsec{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px 20px;border-radius:18px;margin:0 0 18px;color:#fff;background:linear-gradient(110deg,#c81e1e,#ff7a2f);box-shadow:0 14px 34px rgba(224,50,27,.3)}
 .fsec h2{color:#fff;margin:0;font-size:22px}.fsec p{margin:2px 0 0;opacity:.9;font-size:14px}
 .vpills{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
@@ -628,7 +642,9 @@ function createCore(db, env) {
         galeri: daftarGambar(r.gambar), gambar: daftarGambar(r.gambar)[0] || '', deskripsi: String(r.deskripsi || '').trim(), tampil: isTampil(r.tampil), urutan: num(r.urutan),
         harga_promo: num(r.harga_promo), harga_flash: num(r.harga_flash), flash_mulai: num(r.flash_mulai), flash_akhir: num(r.flash_akhir),
         link_unduh: String(r.link_unduh || '').trim(), catatan_unduh: String(r.catatan_unduh || '').trim(), trial_hari: Math.min(90, Math.max(0, Math.floor(num(r.trial_hari)))),
-        link_trial: String(r.link_trial || '').trim(), catatan_trial: String(r.catatan_trial || '').trim() };
+        link_trial: String(r.link_trial || '').trim(), catatan_trial: String(r.catatan_trial || '').trim(),
+        pixel_meta: cekPixel(r.pixel_meta, 'meta'), pixel_tiktok: cekPixel(r.pixel_tiktok, 'tiktok'),
+        cta_event: EVENT_CTA.indexOf(String(r.cta_event || '').trim()) >= 0 ? String(r.cta_event).trim() : 'AddToCart', event_mati: String(r.event_mati || '').toLowerCase().replace(/[^a-z,]/g, '') };
     }).sort(function (a, b) { return a.urutan - b.urutan || (a.nama < b.nama ? -1 : 1); });
   }
   // ---------------------------------------------------------- Varian, harga promo & flash sale
@@ -697,6 +713,61 @@ function createCore(db, env) {
       .sort(function (a, b) { return num(a.urutan) - num(b.urutan); })
       .map(function (r) { return { bank: String(r.bank).trim(), nomor: String(r.nomor).trim(), atas_nama: String(r.atas_nama || '').trim(), keterangan: String(r.keterangan || '').trim() }; });
   }
+  // ---------------------------------------------------------- Pixel iklan (Meta, TikTok, Google)
+  var POLA_PIXEL = { meta: /^\d{10,20}$/, tiktok: /^[A-Z0-9]{10,30}$/i, ga4: /^G-[A-Z0-9]{4,15}$/i, gads: /^AW-\d{6,15}$/i, label: /^[\w-]{4,40}$/ };
+  var META_API = 'v21.0';
+  function idPixel(v, jenis, label) {
+    v = String(v || '').trim();
+    if (v && !POLA_PIXEL[jenis].test(v)) fail(label + ' tidak valid: ' + v.slice(0, 40));
+    return v;
+  }
+  function cekPixel(v, jenis) { v = String(v || '').trim(); return POLA_PIXEL[jenis].test(v) ? v : ''; }
+  function infoPixel() {
+    return { meta: cekPixel(S('meta_pixel_id'), 'meta'), tiktok: cekPixel(S('tiktok_pixel_id'), 'tiktok'), ga4: cekPixel(S('ga4_id'), 'ga4'),
+      gads: cekPixel(S('gads_id'), 'gads'), gads_label: cekPixel(S('gads_label'), 'label'), matching: S('pixel_matching') !== '0', notice: S('pixel_notice') !== '0' };
+  }
+  var EVENT_CTA = ['AddToCart', 'InitiateCheckout', 'Lead'];
+  function bersihTracking(t) {
+    var out = {}; t = t && typeof t === 'object' ? t : {};
+    ['fbp', 'fbc', 'ttp', 'ttclid', 'ga', 'gclid'].forEach(function (k) { var v = String(t[k] || '').trim().slice(0, 300); if (v && /^[\w.\-:~]+$/.test(v)) out[k] = v; });
+    if (t.ua) out.ua = String(t.ua).slice(0, 300);
+    return JSON.stringify(out);
+  }
+  function rahasia(k) { return env.rahasia ? String(env.rahasia(k) || '') : ''; }
+  function bersihObj(o) { Object.keys(o).forEach(function (k) { if (o[k] === '' || o[k] == null) delete o[k]; }); return o; }
+  // Purchase dari server (Conversions API / Events API / Measurement Protocol) saat pesanan lunas
+  function kirimPurchaseServer(x) {
+    if (!env.kirimKonversi || x.konversi) return '';
+    var pr = produkBy(x.produk);
+    if (pr && /purchase/.test(pr.event_mati)) return '';
+    var t = {}; try { t = JSON.parse(x.tracking || '{}') || {}; } catch (e) {}
+    var px = infoPixel(), nilai = num(x.total), detik = Math.floor(env.now() / 1000), hasil = [];
+    var em = x.email && px.matching && env.sha256 ? env.sha256(normEmail(x.email)) : '', ph = x.wa && px.matching && env.sha256 ? env.sha256(normWa(x.wa)) : '';
+    var url = S('web_url') || S('target_url') || '';
+    var item = { id: pr ? pr.id : up(x.produk), nama: String(x.nama_produk || ''), qty: num(x.jumlah) || 1, harga: num(x.harga) };
+    function kirim(nama, u, body, h) { try { hasil.push(nama + ':' + env.kirimKonversi(nama, u, body, h || {})); } catch (e) { hasil.push(nama + ':gagal'); } }
+    var mt = rahasia('meta_capi_token');
+    if (px.meta && mt) {
+      var bm = { data: [{ event_name: 'Purchase', event_time: detik, event_id: x.id, action_source: 'website', event_source_url: url,
+        user_data: bersihObj({ em: em ? [em] : '', ph: ph ? [ph] : '', fbp: t.fbp, fbc: t.fbc, client_user_agent: t.ua }),
+        custom_data: { currency: 'IDR', value: nilai, content_ids: [item.id], content_name: item.nama, content_type: 'product', num_items: item.qty, order_id: x.id } }] };
+      if (S('meta_test_code')) bm.test_event_code = S('meta_test_code');
+      kirim('meta', 'https://graph.facebook.com/' + META_API + '/' + px.meta + '/events?access_token=' + encodeURIComponent(mt), bm);
+    }
+    var tt = rahasia('tiktok_events_token');
+    if (px.tiktok && tt) {
+      kirim('tiktok', 'https://business-api.tiktok.com/open_api/v1.3/event/track/', { event_source: 'web', event_source_id: px.tiktok, data: [{ event: 'Purchase', event_time: detik, event_id: x.id,
+        user: bersihObj({ email: em, phone: ph, ttp: t.ttp, ttclid: t.ttclid, user_agent: t.ua }), page: { url: url },
+        properties: { currency: 'IDR', value: nilai, content_type: 'product', order_id: x.id, contents: [{ content_id: item.id, content_name: item.nama, quantity: item.qty, price: item.harga }] } }] }, { 'Access-Token': tt });
+    }
+    var gs = rahasia('ga4_api_secret');
+    if (px.ga4 && gs) {
+      kirim('ga4', 'https://www.google-analytics.com/mp/collect?measurement_id=' + px.ga4 + '&api_secret=' + encodeURIComponent(gs),
+        { client_id: t.ga || ('srv.' + x.id), events: [{ name: 'purchase', params: { transaction_id: x.id, value: nilai, currency: 'IDR', items: [{ item_id: item.id, item_name: item.nama, price: item.harga, quantity: item.qty }] } }] });
+    }
+    if (hasil.length) db.update('pesanan', x.id, { konversi: new Date(env.now()).toISOString().slice(0, 16) + ' ' + hasil.join(' ') });
+    return hasil.join(' ');
+  }
   // Banner promo di halaman toko (maks 5, tab Banner di sheet)
   var MAKS_BANNER = 5;
   function linkBanner(v) { v = String(v || '').trim(); return /^https:\/\/\S+$/i.test(v) || /^#\/[\w\/.-]*$/.test(v) ? v : ''; }
@@ -715,7 +786,7 @@ function createCore(db, env) {
   function produkPublik(aff) {
     return semuaProduk().filter(function (x) { return x.tampil; }).map(function (x) {
       var l = labelKomisi(aff, x);
-      return Object.assign({ id: x.id, nama: x.nama, harga: x.harga, gambar: x.gambar, galeri: x.galeri, deskripsi: x.deskripsi, trial_hari: x.trial_hari, komisi_rp: l.komisi_rp, komisi_label: l.komisi_label }, infoHarga(x));
+      return Object.assign({ id: x.id, nama: x.nama, harga: x.harga, gambar: x.gambar, galeri: x.galeri, deskripsi: x.deskripsi, trial_hari: x.trial_hari, pixel_meta: x.pixel_meta, pixel_tiktok: x.pixel_tiktok, cta_event: x.cta_event, event_mati: x.event_mati, komisi_rp: l.komisi_rp, komisi_label: l.komisi_label }, infoHarga(x));
     });
   }
   function publikPesanan(x) {
@@ -783,7 +854,7 @@ function createCore(db, env) {
   }
   function tampilanProduk() { var v = String(S('tampilan_produk') || '').trim().toLowerCase(); return ['grid', 'besar', 'daftar'].indexOf(v) >= 0 ? v : 'grid'; }
   function publicSettings() {
-    return { site_name: S('site_name'), komisi: num(S('komisi')), cookie_days: num(S('cookie_days')) || 30, target_url: S('target_url'), web_url: S('web_url'), atribusi: modeAtribusi(), info: infoKomisi(), produk: produkPublik(null), toko: infoToko(), tampilan_produk: tampilanProduk(), banner: daftarBanner(false), now: env.now(), google_client_id: S('google_client_id').trim() };
+    return { site_name: S('site_name'), komisi: num(S('komisi')), cookie_days: num(S('cookie_days')) || 30, target_url: S('target_url'), web_url: S('web_url'), atribusi: modeAtribusi(), info: infoKomisi(), produk: produkPublik(null), toko: infoToko(), tampilan_produk: tampilanProduk(), banner: daftarBanner(false), now: env.now(), google_client_id: S('google_client_id').trim(), pixel: infoPixel() };
   }
 
   // ------------------------------------------------------------ Penjualan
@@ -913,7 +984,7 @@ function createCore(db, env) {
       klik.forEach(function (x) { if (up(x.kode) === up(a.kode) && x.produk) klikProduk[up(x.produk)] = (klikProduk[up(x.produk)] || 0) + 1; });
       jual.forEach(function (x) { if (up(x.kode) === up(a.kode) && x.produk && x.status !== 'ditolak') jualProduk[up(x.produk)] = (jualProduk[up(x.produk)] || 0) + 1; });
       out.produk = produkPublik(a).map(function (x) { x.klik = klikProduk[x.id] || 0; x.terjual = jualProduk[x.id] || 0; return x; });
-      out.profil = { nama: a.nama, email: a.email, wa: a.wa, kode: a.kode, komisi: rateFor(a), rekening: a.rekening, dibuat: a.dibuat };
+      out.profil = { nama: a.nama, email: a.email, wa: a.wa, kode: a.kode, komisi: rateFor(a), rekening: a.rekening, dibuat: a.dibuat, pixel_meta: cekPixel(a.pixel_meta, 'meta'), pixel_tiktok: cekPixel(a.pixel_tiktok, 'tiktok') };
       out.stats = statsFor(a.kode, klik, jual);
       out.grafik = series(a.kode, klik, jual, 14);
       out.penjualan = jual.filter(function (x) { return up(x.kode) === up(a.kode); }).sort(byTimeDesc).slice(0, 30)
@@ -929,6 +1000,8 @@ function createCore(db, env) {
       var patch = { rekening: clip(p.rekening, 150) };
       if (p.wa != null) patch.wa = clip(p.wa, 30).replace(/[^\d+]/g, '');
       if (p.nama != null && clip(p.nama, 80).length >= 2) patch.nama = clip(p.nama, 80);
+      if (p.pixel_meta != null) patch.pixel_meta = idPixel(p.pixel_meta, 'meta', 'Meta Pixel ID');
+      if (p.pixel_tiktok != null) patch.pixel_tiktok = idPixel(p.pixel_tiktok, 'tiktok', 'TikTok Pixel ID');
       db.update('affiliate', u.aff.id, patch);
       return {};
     },
@@ -951,7 +1024,8 @@ function createCore(db, env) {
         id: id, waktu: env.now(), kode: aff.kode, sumber: sumber ? sumber[1].replace(/^www\./, '') : 'Langsung',
         halaman: halaman, perangkat: /mobile|android|iphone|ipad/i.test(String(p.ua || '')) ? 'HP' : 'Desktop', pengunjung: clip(p.pengunjung, 40), produk: pr ? pr.id : ''
       });
-      return { target: buildTarget(base, to, { aff_ref: aff.kode, aff_click: id }), kode: aff.kode, cookie_days: num(S('cookie_days')) || 30 };
+      return { target: buildTarget(base, to, { aff_ref: aff.kode, aff_click: id }), kode: aff.kode, cookie_days: num(S('cookie_days')) || 30,
+        pixel: { meta: cekPixel(aff.pixel_meta, 'meta'), tiktok: cekPixel(aff.pixel_tiktok, 'tiktok') } };
     },
 
     // Laporan penjualan dari toko (API key = langsung bisa disetujui, tanpa key = menunggu)
@@ -990,7 +1064,7 @@ function createCore(db, env) {
         for (var t = 0; t < 30; t++) { kodeUnik = Number(env.random(1, '123456789') + env.random(2, '0123456789')); if (!aktifBayar[total + kodeUnik]) break; }
       }
       var row = { id: id, waktu: env.now(), produk: pr.id, nama_produk: pr.nama + (vr ? ' — ' + vr.nama : ''), varian: vr ? vr.nama : '', harga: hj.harga, jumlah: jumlah, total: total, nama: nama, wa: wa, email: email,
-        catatan: clip(p.catatan, 300), kode_affiliate: kodeAff, status: 'baru', kode_unik: kodeUnik, total_bayar: total + kodeUnik };
+        catatan: clip(p.catatan, 300), kode_affiliate: kodeAff, status: 'baru', kode_unik: kodeUnik, total_bayar: total + kodeUnik, tracking: bersihTracking(p.tracking) };
       db.insert('pesanan', row);
       if (env.notifPesanan) { try { env.notifPesanan(row, adminEmails(), S('site_name')); } catch (e) {} }
       return { pesanan: publikPesanan(row), affiliate: kodeAff };
@@ -1059,7 +1133,7 @@ function createCore(db, env) {
         if (a2 && a2.status !== 'nonaktif' && num(c.waktu) >= now - (num(S('cookie_days')) || 30) * DAY) kode = a2.kode;
       }
       var row = { id: idPesananBaru(), waktu: now, produk: pr.id, nama_produk: pr.nama + ' (trial ' + pr.trial_hari + ' hari)', varian: '', harga: 0, jumlah: 1, total: 0, nama: nama, wa: wa, email: email,
-        catatan: clip(p.catatan, 300), kode_affiliate: kode, status: 'trial', kode_unik: 0, total_bayar: 0, akses: env.random(16, TOKEN_CHARS), akses_buka: 0, trial_akhir: now + pr.trial_hari * DAY };
+        catatan: clip(p.catatan, 300), kode_affiliate: kode, status: 'trial', kode_unik: 0, total_bayar: 0, akses: env.random(16, TOKEN_CHARS), akses_buka: 0, trial_akhir: now + pr.trial_hari * DAY, tracking: bersihTracking(p.tracking) };
       db.insert('pesanan', row);
       if (env.notifPesanan) { try { env.notifPesanan(row, adminEmails(), S('site_name')); } catch (e) {} }
       var terkirim = kirimLinkUnduh(row, true);
@@ -1077,7 +1151,7 @@ function createCore(db, env) {
       var adaFile = {}; semuaProduk().forEach(function (x) { adaFile[x.id] = fileAman(x.link_unduh).length > 0 || semuaVarian(x.id).some(function (v) { return fileAman(v.link_unduh).length > 0; }); });
       var pesananAll = db.all('pesanan').sort(byTimeDesc).slice(0, 300).map(function (x) {
         return { id: x.id, waktu: x.waktu, produk: x.produk, nama_produk: x.nama_produk, harga: num(x.harga), jumlah: num(x.jumlah), total: num(x.total), kode_unik: num(x.kode_unik), total_bayar: num(x.total_bayar) || num(x.total), nama: x.nama, wa: x.wa, email: x.email, catatan: x.catatan, kode_affiliate: x.kode_affiliate, status: x.status,
-          akses: x.akses || '', akses_buka: num(x.akses_buka), akses_terakhir: num(x.akses_terakhir) || 0, trial_akhir: num(x.trial_akhir) || 0, link_unduh: x.akses ? urlUnduh(x) : '', ada_file: !!adaFile[up(x.produk)] };
+          akses: x.akses || '', akses_buka: num(x.akses_buka), akses_terakhir: num(x.akses_terakhir) || 0, trial_akhir: num(x.trial_akhir) || 0, link_unduh: x.akses ? urlUnduh(x) : '', ada_file: !!adaFile[up(x.produk)], konversi: String(x.konversi || '') };
       });
       var total = { pesanan_baru: pesananAll.filter(function (x) { return x.status === 'baru'; }).length, affiliate: affs.length, aktif: affs.filter(function (a) { return a.status !== 'nonaktif'; }).length, klik: klik.length, penjualan: 0, omzet: 0, menunggu: 0, disetujui: 0, dibayar: 0 };
       affs.forEach(function (a) { ['penjualan', 'omzet', 'menunggu', 'disetujui', 'dibayar'].forEach(function (k) { total[k] += a.stats[k]; }); });
@@ -1094,7 +1168,7 @@ function createCore(db, env) {
         .map(function (x) { return { id: x.id, waktu: x.waktu, order_id: x.order_id, kode: x.kode, nama: namaByKode[up(x.kode)] || '-', nilai: num(x.nilai), komisi: num(x.komisi), status: x.status, sumber: x.sumber, catatan: x.catatan || '', produk: namaProdukA[up(x.produk)] || '' }; });
       return {
         total: total, affiliate: affs, penjualan: penjualan, produk: produkAdmin, pesanan: pesananAll, grafik: series(null, klik, jual, 14),
-        settings: { banner: daftarBanner(true), tampilan_produk: tampilanProduk(), akses_hari: num(S('akses_hari')), akses_maks_buka: num(S('akses_maks_buka')), google_client_id: S('google_client_id'), kode_unik: S('kode_unik') !== '0', rekening: daftarRekening(), toko_bawaan: tokoBawaan(), wa_admin: S('wa_admin'), info_pembayaran: S('info_pembayaran'), site_name: S('site_name'), target_url: S('target_url'), komisi: num(S('komisi')), cookie_days: num(S('cookie_days')), auto_approve: S('auto_approve') === '1', atribusi: modeAtribusi(), info: infoKomisi(), email_pengirim: S('email_pengirim'), email_balasan: S('email_balasan'), email_giliran: S('email_giliran') === '1', alias_gmail: env.daftarAlias ? env.daftarAlias() : [], admin_emails: S('admin_emails'), api_key: S('api_key'), web_url: S('web_url') }
+        settings: { pixel: infoPixel(), pixel_server: { meta: !!rahasia('meta_capi_token'), tiktok: !!rahasia('tiktok_events_token'), ga4: !!rahasia('ga4_api_secret') }, meta_test_code: S('meta_test_code'), banner: daftarBanner(true), tampilan_produk: tampilanProduk(), akses_hari: num(S('akses_hari')), akses_maks_buka: num(S('akses_maks_buka')), google_client_id: S('google_client_id'), kode_unik: S('kode_unik') !== '0', rekening: daftarRekening(), toko_bawaan: tokoBawaan(), wa_admin: S('wa_admin'), info_pembayaran: S('info_pembayaran'), site_name: S('site_name'), target_url: S('target_url'), komisi: num(S('komisi')), cookie_days: num(S('cookie_days')), auto_approve: S('auto_approve') === '1', atribusi: modeAtribusi(), info: infoKomisi(), email_pengirim: S('email_pengirim'), email_balasan: S('email_balasan'), email_giliran: S('email_giliran') === '1', alias_gmail: env.daftarAlias ? env.daftarAlias() : [], admin_emails: S('admin_emails'), api_key: S('api_key'), web_url: S('web_url') }
       };
     },
 
@@ -1163,7 +1237,10 @@ function createCore(db, env) {
             gambar: listG.join('\n'), deskripsi: clip(String(p.deskripsi || '').replace(/\r\n?/g, '\n').replace(/\n{3,}/g, '\n\n'), MAKS_DESKRIPSI), tampil: p.tampil ? 'ya' : 'tidak', urutan: num(p.urutan),
             harga_promo: Math.max(0, num(p.harga_promo)) || '', harga_flash: Math.max(0, num(p.harga_flash)) || '', flash_mulai: num(p.flash_mulai) || '', flash_akhir: num(p.flash_akhir) || '',
             link_unduh: cekFile(p.link_unduh, 'Link unduh'), catatan_unduh: clip(p.catatan_unduh, 2000), trial_hari: Math.min(90, Math.max(0, Math.floor(num(p.trial_hari)))) || '',
-            link_trial: cekFile(p.link_trial, 'Link trial'), catatan_trial: clip(p.catatan_trial, 2000) };
+            link_trial: cekFile(p.link_trial, 'Link trial'), catatan_trial: clip(p.catatan_trial, 2000),
+            pixel_meta: idPixel(p.pixel_meta, 'meta', 'Pixel Meta produk'), pixel_tiktok: idPixel(p.pixel_tiktok, 'tiktok', 'Pixel TikTok produk'),
+            cta_event: EVENT_CTA.indexOf(p.cta_event) >= 0 ? p.cta_event : 'AddToCart',
+            event_mati: (Array.isArray(p.event_mati) ? p.event_mati : String(p.event_mati || '').split(',')).filter(function (e) { return ['view', 'cta', 'lead', 'purchase'].indexOf(e) >= 0; }).join(',') };
           if (dataP.flash_akhir && dataP.flash_mulai && dataP.flash_akhir <= dataP.flash_mulai) fail('Waktu akhir flash sale harus setelah waktu mulai.');
           if (dataP.flash_mulai && !dataP.flash_akhir) fail('Isi waktu akhir flash sale.');
           var listV = (p.varian || []).filter(function (v) { return String(v.nama || '').trim(); });
@@ -1196,6 +1273,9 @@ function createCore(db, env) {
             if (prU && fileAman(vU && vU.link_unduh ? vU.link_unduh : prU.link_unduh).length) {
               infoUnduh = kirimLinkUnduh(psb, false) ? ' Link unduh dikirim ke ' + ps.email + '.' : ' Kirim link unduh lewat tombol WA.';
             }
+            var konv = '';
+            try { konv = kirimPurchaseServer(psb); } catch (e) {}
+            if (konv) infoUnduh += ' Konversi Purchase dikirim (' + konv.replace(/:\d+/g, '').split(' ').join(', ') + ').';
           }
           // sinkron ke komisi affiliate
           var jp = db.all('penjualan').filter(function (x) { return String(x.order_id) === String(ps.id); })[0], info = '';
@@ -1229,6 +1309,23 @@ function createCore(db, env) {
           if (p.toko_bawaan != null) db.setSetting('toko_bawaan', p.toko_bawaan ? '1' : '0');
           if (p.kode_unik != null) db.setSetting('kode_unik', p.kode_unik ? '1' : '0');
           if (p.google_client_id != null) db.setSetting('google_client_id', clip(p.google_client_id, 200));
+          if (p.meta_pixel_id != null) {
+            db.setSetting('meta_pixel_id', idPixel(p.meta_pixel_id, 'meta', 'Meta Pixel ID'));
+            db.setSetting('tiktok_pixel_id', idPixel(p.tiktok_pixel_id, 'tiktok', 'TikTok Pixel ID'));
+            db.setSetting('ga4_id', idPixel(p.ga4_id, 'ga4', 'GA4 Measurement ID'));
+            db.setSetting('gads_id', idPixel(p.gads_id, 'gads', 'Google Ads ID'));
+            db.setSetting('gads_label', idPixel(p.gads_label, 'label', 'Label konversi Google Ads'));
+            db.setSetting('meta_test_code', clip(p.meta_test_code, 30).replace(/[^\w]/g, ''));
+            db.setSetting('pixel_matching', p.pixel_matching === false ? '0' : '1');
+            db.setSetting('pixel_notice', p.pixel_notice === false ? '0' : '1');
+          }
+          ['meta_capi_token', 'tiktok_events_token', 'ga4_api_secret'].forEach(function (k) {
+            var v = String(p[k] == null ? '' : p[k]).trim();
+            if (!v || !env.simpanRahasia) return;
+            if (v === '-') return env.simpanRahasia(k, '');
+            if (v.length < 10 || /\s/.test(v)) fail('Token/secret ' + k + ' tidak valid.');
+            env.simpanRahasia(k, v);
+          });
           if (p.tampilan_produk != null && ['grid', 'besar', 'daftar'].indexOf(p.tampilan_produk) >= 0) db.setSetting('tampilan_produk', p.tampilan_produk);
           if (p.akses_hari != null) db.setSetting('akses_hari', Math.min(3650, Math.max(0, Math.floor(num(p.akses_hari)))));
           if (p.akses_maks_buka != null) db.setSetting('akses_maks_buka', Math.min(1000, Math.max(0, Math.floor(num(p.akses_maks_buka)))));
@@ -1404,6 +1501,10 @@ function setupDemo() {
     data.pesanan.push({ id: 'PL-DEMO-TRIAL', waktu: n0 - 2 * 864e5, produk: 'SHEET', nama_produk: 'Automasi Google Sheet (trial 7 hari)', varian: '', harga: 0, jumlah: 1, total: 0, nama: 'Tono Wijaya', wa: '081211112222', email: '', catatan: '', kode_affiliate: 'SARI2026', status: 'trial', kode_unik: 0, total_bayar: 0, akses: 'demoTrial5Rt7Wx3', akses_buka: 2, trial_akhir: n0 + 5 * 864e5 });
   }
   data.settings.google_client_id = data.settings.google_client_id || 'contoh-client-id.apps.googleusercontent.com';
+  if (data.settings.meta_pixel_id == null) {
+    Object.assign(data.settings, { meta_pixel_id: '123456789012345', tiktok_pixel_id: 'CPINTASLABDEMO0001', ga4_id: 'G-PINTAS123', gads_id: 'AW-1234567890', gads_label: 'ContohLabel01', pixel_matching: '1', pixel_notice: '1' });
+    try { localStorage.setItem('aff_demo_rahasia', JSON.stringify({ meta_capi_token: 'contoh-token-meta', tiktok_events_token: 'contoh-token-tiktok', ga4_api_secret: 'contoh-secret-ga4' })); } catch (e) {}
+  }
   if (!data.rekening || !data.rekening.length) data.rekening = [
     { urutan: 1, bank: 'BCA', nomor: '1234567890', atas_nama: 'PINTASLAB', keterangan: '', tampil: 'ya' },
     { urutan: 2, bank: 'Mandiri', nomor: '1370012345678', atas_nama: 'PINTASLAB', keterangan: '', tampil: 'ya' },
@@ -1457,6 +1558,14 @@ function setupDemo() {
     sendOtp: function (email, kode) { return { demoCode: kode }; },
     izinkanDataGambar: true,
     kirimUnduh: function () {},
+    rahasia: function (k) { try { return (JSON.parse(localStorage.getItem('aff_demo_rahasia') || '{}'))[k] || ''; } catch (e) { return ''; } },
+    simpanRahasia: function (k, v) { var o = {}; try { o = JSON.parse(localStorage.getItem('aff_demo_rahasia') || '{}'); } catch (e) {} if (v) o[k] = v; else delete o[k]; localStorage.setItem('aff_demo_rahasia', JSON.stringify(o)); },
+    kirimKonversi: function (nama, url, body) {
+      var ev = nama === 'meta' ? body.data[0] : nama === 'tiktok' ? body.data[0] : body.events[0];
+      var v = nama === 'ga4' ? ev.params.value : nama === 'meta' ? ev.custom_data.value : ev.properties.value;
+      setTimeout(function () { pxCatat('server', (ev.event_name || ev.event || ev.name) + ' → ' + { meta: 'Meta CAPI', tiktok: 'TikTok Events API', ga4: 'GA4 MP' }[nama], 'event_id ' + (ev.event_id || ev.params.transaction_id), 'Rp' + Number(v).toLocaleString('id-ID')); }, 50);
+      return 200;
+    },
     simpanGambar: function (b64, mime) { return 'data:' + mime + ';base64,' + b64; },
     verifyGoogle: function (tok) { var t = String(tok).split('|'); return t[0] === 'demo' ? { email: t[1], nama: t[2] } : null; },
     daftarAlias: function () { return ['noreply@pintaslab.my.id', 'info@pintaslab.my.id']; }
@@ -1523,8 +1632,10 @@ function sorot(nama, q) {
   return h.replace(/(<[^>]*>)|([^<]+)/g, function (m, tag, txt) { return tag || txt.replace(re, '<mark class="sorot">$1</mark>'); });
 }
 function setCariInput() { var i = $('#hq'); if (i && document.activeElement !== i) i.value = cariQ; $('#hsearch').classList.toggle('isi', !!cariQ); }
+var pxCariT = null;
 function jalankanCari(q, langsung) {
   cariQ = q.trim();
+  clearTimeout(pxCariT); if (cariQ.length >= 2) { var qq = cariQ; pxCariT = setTimeout(function () { lacak('search', { q: qq }); }, langsung ? 0 : 1200); }
   $('#hsearch').classList.toggle('isi', !!cariQ);
   var cur = location.hash.replace(/^#\/?/, '').split(/[/?]/)[0];
   if (cur === '' || cur === 'toko' || cur === 'cari') {
@@ -1572,6 +1683,139 @@ function renderNav(cur) {
 }
 
 var routes = {};
+// ================================================================ PIXEL IKLAN (Meta, TikTok, Google)
+var PX = { muat: false, meta: {}, tiktok: {}, gtag: false, log: [], user: null };
+var PX_TANPA = { admin: 1, dashboard: 1, unduh: 1, verifikasi: 1 };   // halaman yang tidak dipasang pixel
+function pxConf() { return settings.pixel || {}; }
+function pxAff() { var r = refAktif(); return (r && r.pixel) || {}; }
+function pxAktif() { var c = pxConf(), a = pxAff(); return !!(c.meta || c.tiktok || c.ga4 || c.gads || a.meta || a.tiktok); }
+function pxCatat(platform, nama, id, info) {
+  if (!DEMO) return;
+  if (platform) { PX.log.unshift({ p: platform, n: nama, id: id || '', i: info || '', t: new Date().toTimeString().slice(0, 8) }); PX.log = PX.log.slice(0, 40); }
+  if (!PX.log.length) return;
+  var el = $('#pxlog'); if (!el) { el = document.createElement('div'); el.id = 'pxlog'; el.className = 'pxlog tutup'; document.body.appendChild(el); el.onclick = function (e) { if (e.target.closest('h4')) { el.classList.toggle('tutup'); pxCatat(); } }; }
+  var tt = el.classList.contains('tutup');
+  el.innerHTML = '<h4>📡 Log pixel' + (tt ? ': <b style="color:#ffb27a;margin-left:4px">' + esc(PX.log[0].n) + '</b>' : ' (pratinjau)') + ' <span>' + PX.log.length + ' event · ' + (tt ? '▲ buka' : '▼ tutup') + '</span></h4><ol>' + PX.log.map(function (x) {
+    return '<li><span class="pxb ' + x.p + '">' + { meta: 'META', tiktok: 'TIKTOK', google: 'GOOGLE', server: 'SERVER' }[x.p] + '</span><span><b>' + esc(x.n) + '</b>' + (x.i ? ' ' + esc(x.i) : '') + '<br><span style="color:#8aa3d6">' + esc(x.id) + '</span></span><i>' + x.t + '</i></li>';
+  }).join('') + '</ol>';
+}
+function pxMuat() {
+  if (PX.muat || !pxAktif()) return; PX.muat = true;
+  var c = pxConf();
+  if (DEMO) {   // pratinjau: tidak memuat skrip asli, hanya mencatat ke panel log
+    window.fbq = function (cmd, id, ev, data) { if (cmd === 'trackSingle' || cmd === 'trackSingleCustom') pxCatat('meta', ev, 'Pixel ' + id, data && data.value ? 'Rp' + Number(data.value).toLocaleString('id-ID') : (data && data.search_string ? '"' + data.search_string + '"' : '')); else if (cmd === 'init' && ev) pxCatat('meta', 'Advanced matching', 'Pixel ' + id, 'email & WA (hash)'); };
+    window.ttq = { load: function () {}, instance: function (id) { return { page: function () { pxCatat('tiktok', 'Pageview', 'Pixel ' + id); }, track: function (ev, d) { pxCatat('tiktok', ev, 'Pixel ' + id, d && d.value ? 'Rp' + Number(d.value).toLocaleString('id-ID') : (d && d.query ? '"' + d.query + '"' : '')); }, identify: function () { pxCatat('tiktok', 'Identify', 'Pixel ' + id, 'email & WA (hash)'); } }; } };
+    window.gtag = function (cmd, ev, d) { if (cmd === 'event') pxCatat('google', ev, d && d.send_to ? d.send_to : (c.ga4 || ''), d && d.value ? 'Rp' + Number(d.value).toLocaleString('id-ID') : (d && d.search_term ? '"' + d.search_term + '"' : '')); if (cmd === 'set' && ev === 'user_data') pxCatat('google', 'Enhanced conversions', c.gads || c.ga4, 'email & WA (hash)'); };
+  } else {
+    /* eslint-disable */
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    window.fbq.disablePushState = true; window.fbq.allowDuplicatePageViews = true;
+    !function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"];ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e};ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{};ttq._i[e]=[];ttq._i[e]._u=r;ttq._t=ttq._t||{};ttq._t[e]=+new Date;ttq._o=ttq._o||{};ttq._o[e]=n||{};n=d.createElement("script");n.type="text/javascript";n.async=!0;n.src=r+"?sdkid="+e+"&lib="+t;e=d.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)}}(window,document,'ttq');
+    /* eslint-enable */
+    if (c.ga4 || c.gads) {
+      window.dataLayer = window.dataLayer || []; window.gtag = function () { window.dataLayer.push(arguments); };
+      var g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(c.ga4 || c.gads); document.head.appendChild(g);
+      window.gtag('js', new Date());
+      if (c.ga4) window.gtag('config', c.ga4, { send_page_view: false });
+      if (c.gads) window.gtag('config', c.gads, { allow_enhanced_conversions: true });
+    }
+  }
+  PX.gtag = !!(c.ga4 || c.gads);
+  try { PX.user = JSON.parse(store.get('aff_px_user') || 'null'); } catch (e) {}
+  pxNotice();
+}
+function pxInitMeta(id) { if (!id || PX.meta[id]) return; PX.meta[id] = 1; if (!DEMO) window.fbq('set', 'autoConfig', false, id); window.fbq('init', id, PX.user && pxConf().matching ? { em: PX.user.em, ph: PX.user.ph } : undefined); }
+function pxInitTT(id) { if (!id || PX.tiktok[id]) return; PX.tiktok[id] = 1; window.ttq.load(id); if (PX.user && pxConf().matching) window.ttq.instance(id).identify({ sha256_email: PX.user.em, sha256_phone_number: PX.user.ph2 }); }
+function pxIds(x) {
+  var c = pxConf(), a = pxAff(), u = function (l) { return l.filter(function (v, i) { return v && l.indexOf(v) === i; }); };
+  return { meta: u([c.meta, a.meta, x && x.pixel_meta]), tiktok: u([c.tiktok, a.tiktok, x && x.pixel_tiktok]) };
+}
+var PX_NAMA = {
+  view: ['ViewContent', 'ViewContent', 'view_item'], checkout: ['InitiateCheckout', 'InitiateCheckout', 'begin_checkout'], lead: ['Lead', 'PlaceAnOrder', 'generate_lead'],
+  purchase: ['Purchase', 'Purchase', 'purchase'], trial: ['StartTrial', 'Subscribe', 'sign_up'], search: ['Search', 'Search', 'search'], contact: ['Contact', 'Contact', 'contact'],
+  daftar: ['CompleteRegistration', 'CompleteRegistration', 'sign_up'], banner: ['KlikBanner', 'KlikBanner', 'select_promotion'],
+  AddToCart: ['AddToCart', 'AddToCart', 'add_to_cart'], InitiateCheckout: ['InitiateCheckout', 'InitiateCheckout', 'begin_checkout'], Lead: ['Lead', 'SubmitForm', 'generate_lead']
+};
+// jenis: page | view | cta | checkout | lead | purchase | trial | search | contact | daftar | banner
+function lacak(jenis, d) {
+  d = d || {};
+  var x = d.produk || null;
+  if (!pxAktif()) return;
+  pxMuat();
+  if (x && x.event_mati && x.event_mati.split(',').indexOf(jenis === 'checkout' ? 'cta' : jenis) >= 0) return;
+  var ids = pxIds(x), c = pxConf();
+  if (jenis === 'page') {
+    ids.meta.forEach(function (id) { pxInitMeta(id); window.fbq('trackSingle', id, 'PageView'); });
+    ids.tiktok.forEach(function (id) { pxInitTT(id); window.ttq.instance(id).page(); });
+    if (PX.gtag && c.ga4) window.gtag('event', 'page_view', { page_title: document.title, page_location: location.origin + location.pathname + location.hash.replace(/^(#\/pesanan\/)[^/]+/, '$1…'), send_to: c.ga4 });
+    return;
+  }
+  var key = jenis === 'cta' ? (x && x.cta_event) || 'AddToCart' : jenis, nm = PX_NAMA[key]; if (!nm) return;
+  var nilai = Number(d.nilai || 0), eid = d.event_id || (jenis + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
+  var m = {}, t = {}, g = {};
+  if (x) {
+    m = { content_ids: [x.id], content_name: d.nama || x.nama, content_type: 'product', currency: 'IDR', value: nilai, num_items: d.qty || 1 };
+    t = { content_id: x.id, content_name: d.nama || x.nama, content_type: 'product', currency: 'IDR', value: nilai, quantity: d.qty || 1, contents: [{ content_id: x.id, content_name: d.nama || x.nama, quantity: d.qty || 1, price: d.harga || nilai }] };
+    g = { currency: 'IDR', value: nilai, items: [{ item_id: x.id, item_name: d.nama || x.nama, item_variant: d.varian || '', price: d.harga || nilai, quantity: d.qty || 1 }] };
+    if (d.order_id) { m.order_id = d.order_id; t.order_id = d.order_id; g.transaction_id = d.order_id; }
+  }
+  if (jenis === 'search') { m = { search_string: d.q }; t = { query: d.q }; g = { search_term: d.q }; }
+  if (jenis === 'banner') { m = { judul: d.judul }; t = { description: d.judul }; g = { promotion_name: d.judul }; }
+  if (jenis === 'contact') { m = { lokasi: d.lokasi || '' }; t = { description: d.lokasi || '' }; g = { method: 'whatsapp', lokasi: d.lokasi || '' }; }
+  if (jenis === 'daftar') { g = { method: d.metode || 'email' }; }
+  ids.meta.forEach(function (id) { pxInitMeta(id); window.fbq(nm[0] === 'KlikBanner' ? 'trackSingleCustom' : 'trackSingle', id, nm[0], m, { eventID: eid }); });
+  ids.tiktok.forEach(function (id) { pxInitTT(id); window.ttq.instance(id).track(nm[1], t, { event_id: eid }); });
+  if (PX.gtag) {
+    if (c.ga4) window.gtag('event', nm[2], Object.assign({ send_to: c.ga4 }, g));
+    if (c.gads && c.gads_label && (jenis === 'purchase')) window.gtag('event', 'conversion', { send_to: c.gads + '/' + c.gads_label, value: nilai, currency: 'IDR', transaction_id: d.order_id || '' });
+  }
+}
+// Advanced matching / enhanced conversions: email & WA di-hash SHA-256 di browser sebelum dikirim
+async function pxIdentitas(email, wa) {
+  if (!pxAktif() || !pxConf().matching || !window.crypto || !crypto.subtle) return;
+  var hx = async function (t) { if (!t) return ''; var b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return Array.prototype.map.call(new Uint8Array(b), function (v) { return ('0' + v.toString(16)).slice(-2); }).join(''); };
+  var d = String(wa || '').replace(/\D/g, ''); if (/^0/.test(d)) d = '62' + d.slice(1); else if (/^8/.test(d)) d = '62' + d;
+  PX.user = { em: await hx(String(email || '').trim().toLowerCase()), ph: await hx(d), ph2: await hx(d ? '+' + d : '') };
+  store.set('aff_px_user', JSON.stringify(PX.user));
+  pxMuat();
+  pxIds(null).meta.concat([]).forEach(function (id) { if (PX.meta[id]) window.fbq('init', id, { em: PX.user.em, ph: PX.user.ph }); });
+  Object.keys(PX.tiktok).forEach(function (id) { window.ttq.instance(id).identify({ sha256_email: PX.user.em, sha256_phone_number: PX.user.ph2 }); });
+  if (PX.gtag) window.gtag('set', 'user_data', { sha256_email_address: PX.user.em, sha256_phone_number: PX.user.ph2 });
+}
+// cookie & ID klik iklan untuk Conversions API (dikirim bersama pesanan)
+function pxSimpanKlikIklan() {
+  var q = new URLSearchParams(location.search), now = Date.now();
+  if (q.get('fbclid')) store.set('aff_fbc', 'fb.1.' + now + '.' + q.get('fbclid'));
+  if (q.get('ttclid')) store.set('aff_ttclid', q.get('ttclid'));
+  if (q.get('gclid')) store.set('aff_gclid', q.get('gclid'));
+}
+function pxKuki(n) { var m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : ''; }
+function pxTracking() {
+  var ga = pxKuki('_ga').split('.').slice(2).join('.');
+  return { fbp: pxKuki('_fbp'), fbc: pxKuki('_fbc') || store.get('aff_fbc') || '', ttp: pxKuki('_ttp'), ttclid: store.get('aff_ttclid') || '', gclid: store.get('aff_gclid') || '', ga: ga, ua: navigator.userAgent };
+}
+function pxNotice() {
+  if (!pxConf().notice || store.get('aff_px_ok') || $('#pxnote')) return;
+  var el = document.createElement('div'); el.id = 'pxnote'; el.className = 'pxnote';
+  el.innerHTML = '<span>🍪 Kami memakai cookie dan pixel iklan (Meta, TikTok, Google) untuk mengukur serta meningkatkan iklan kami. Data kontak dikirim dalam bentuk teracak.</span><button class="btn sm" type="button">Mengerti</button>';
+  $('button', el).onclick = function () { store.set('aff_px_ok', '1'); el.remove(); };
+  document.body.appendChild(el);
+}
+function pxHalaman(name) {
+  if (PX_TANPA[name]) { var n = $('#pxnote'); if (n) n.remove(); return; }
+  lacak('page');
+}
+// klik global: tombol Pesan (CTA), WhatsApp (Contact), banner
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a'); if (!a) return;
+  var h = a.getAttribute('href') || '', cur = location.hash.replace(/^#\/?/, '').split('/')[0];
+  if (PX_TANPA[cur]) return;
+  var m = h.match(/^#\/pesan\/([^/]+)(?:\/([^/]+))?/);
+  if (m) { var x = cariProduk(m[1]); if (x) { var o = opsiTerpilih(x, (m[2] || '').toUpperCase()) || {}; lacak('cta', { produk: x, nilai: o.harga_jual || x.harga_jual, harga: o.harga_jual || x.harga_jual, varian: o.nama || '' }); } return; }
+  if (/wa\.me\//.test(h)) return lacak('contact', { lokasi: a.classList.contains('chatwa') ? 'header' : cur || 'toko' });
+  if (a.classList.contains('bslide')) { var img = $('img', a); lacak('banner', { judul: img ? img.alt : '' }); }
+}, true);
+
 function route() {
   var name = location.hash.replace(/^#\/?/, '').split(/[/?]/)[0];
   var fn = routes[name] || routes[''];
@@ -1580,6 +1824,7 @@ function route() {
   renderNav(name);
   window.scrollTo(0, 0);
   fn();
+  try { pxHalaman(name); } catch (e) {}
 }
 
 // ---------------------------------------------------------------- BERANDA
@@ -1644,7 +1889,7 @@ function selesaiMasuk(r) {
   store.set('aff_token', r.token);
   store.set('aff_role', JSON.stringify({ admin: r.admin, affiliate: r.affiliate }));
   store.del('aff_pending'); pending = null;
-  if (r.baru) store.set('aff_baru', '1');
+  if (r.baru) { store.set('aff_baru', '1'); try { lacak('daftar', { metode: r.metode || 'email' }); } catch (e) {} }
   toast(r.baru ? 'Akun berhasil dibuat! 🎉' : 'Berhasil masuk.');
   go(r.affiliate ? 'dashboard' : 'admin');
 }
@@ -1980,6 +2225,10 @@ routes.dashboard = async function () {
       '<label>Email<input value="' + esc(p.email) + '" readonly></label>' +
       '<label>No. WhatsApp<input name="wa" value="' + esc(p.wa) + '" maxlength="20" inputmode="tel"></label>' +
       '<label>Rekening / e-wallet untuk komisi<input name="rekening" value="' + esc(p.rekening) + '" maxlength="150" placeholder="Contoh: BCA 1234567890 a.n. Nama"></label>' +
+      '<div class="pxbox" style="grid-column:1/-1;margin-top:4px"><div class="lbl">📊 Pixel iklan saya <span class="opt" style="text-transform:none;font-weight:400">(opsional, untuk Anda yang beriklan)</span></div>' +
+        '<p class="small muted" style="margin:-2px 0 12px">Pixel Anda hanya aktif untuk pengunjung yang datang lewat link affiliate Anda, dan menerima event yang sama: ViewContent, AddToCart, Lead, Purchase.</p>' +
+        '<div class="grid2" style="gap:0 14px"><label>Meta Pixel ID<input name="pixel_meta" inputmode="numeric" maxlength="20" placeholder="15–16 digit angka" value="' + esc(p.pixel_meta || '') + '"></label>' +
+        '<label>TikTok Pixel ID<input name="pixel_tiktok" maxlength="30" placeholder="mis. C4ABCD…" value="' + esc(p.pixel_tiktok || '') + '"></label></div></div>' +
       '<div><button class="btn">Simpan profil</button> <span class="muted small">Terdaftar sejak ' + tgl(p.dibuat, true) + '</span></div>' +
     '</form></div>';
 
@@ -2144,7 +2393,8 @@ function renderAdmin() {
           '<td>' + (x.kode_affiliate ? '<code>' + esc(x.kode_affiliate) + '</code>' : '<span class="muted">–</span>') + '</td>' +
           '<td><span class="badge ' + st[1] + '">' + ({ baru: 'Baru', lunas: 'Lunas', batal: 'Batal', trial: 'Trial' }[x.status] || esc(x.status)) + '</span>' +
             (x.status === 'trial' ? '<div class="tiny muted">' + (x.trial_akhir > sekarang() ? 'sisa ' + Math.ceil((x.trial_akhir - sekarang()) / 864e5) + ' hari' : '<b style="color:#b42318">berakhir</b>') + '</div>' : '') +
-            (x.akses && x.akses_buka ? '<div class="tiny muted">dibuka ' + x.akses_buka + '×</div>' : '') + '</td>' +
+            (x.akses && x.akses_buka ? '<div class="tiny muted">dibuka ' + x.akses_buka + '×</div>' : '') +
+            (x.konversi ? '<div class="tiny" style="color:#16a34a" title="' + esc(x.konversi) + '">📡 konversi terkirim</div>' : '') + '</td>' +
           '<td>' + aksiPesanan(x, waNo) + '</td></tr>';
       }).join('') || '<tr><td colspan="8">' + empty('🛒', 'Belum ada pesanan dengan status ini.') + '</td></tr>') + '</table></div></div>';
   } else if (adminTab === 'produk') {
@@ -2169,6 +2419,13 @@ function renderAdmin() {
         '<div class="small muted" style="align-self:center">Jika diisi, muncul tombol <b>🎁 Coba gratis</b> di halaman produk. Satu kali trial per nomor WA/email.</div></div>' +
         '<label>Link akses trial <span class="opt">(format sama, mis. versi demo)</span><textarea name="link_trial" rows="2" placeholder="Versi demo | https://...">' + esc(pe.link_trial) + '</textarea></label>' +
         '<label>Petunjuk trial<textarea name="catatan_trial" rows="2" maxlength="2000">' + esc(pe.catatan_trial) + '</textarea></label>' +
+      '</div>' +
+      '<div class="pxbox"><div class="lbl">📊 Tracking iklan produk ini</div>' +
+        '<div class="grid2" style="gap:0 14px"><label>Pixel Meta khusus produk <span class="opt">(opsional)</span><input name="pixel_meta" inputmode="numeric" placeholder="kosong = pakai pixel umum saja" value="' + esc(pe.pixel_meta || '') + '"></label>' +
+        '<label>Pixel TikTok khusus produk <span class="opt">(opsional)</span><input name="pixel_tiktok" placeholder="kosong = pakai pixel umum saja" value="' + esc(pe.pixel_tiktok || '') + '"></label>' +
+        '<label>Event tombol "Pesan sekarang"<select name="cta_event">' + [['AddToCart', 'AddToCart (bawaan)'], ['InitiateCheckout', 'InitiateCheckout'], ['Lead', 'Lead']].map(function (o) { return '<option value="' + o[0] + '"' + ((pe.cta_event || 'AddToCart') === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label><div></div></div>' +
+        '<div class="small muted" style="margin:-4px 0 6px">Event yang dikirim untuk produk ini:</div><div class="evchk">' + [['view', 'ViewContent (buka halaman)'], ['cta', 'Klik Pesan / form (AddToCart, InitiateCheckout)'], ['lead', 'Kirim pesanan (Lead)'], ['purchase', 'Purchase (lunas)']].map(function (o) {
+          return '<label><input type="checkbox" data-ev="' + o[0] + '"' + ((pe.event_mati || '').split(',').indexOf(o[0]) >= 0 ? '' : ' checked') + '>' + o[1] + '</label>'; }).join('') + '</div>' +
       '</div>' +
       '<div class="fsbox"><div class="lbl">⚡ Flash sale <span class="opt" style="text-transform:none;font-weight:400">(opsional, waktu WIB)</span></div><div class="grid2" style="gap:0 14px">' +
         '<label>Mulai<input name="flash_mulai" type="datetime-local" value="' + esc(keInputWIB(pe.flash_mulai)) + '"></label>' +
@@ -2238,6 +2495,25 @@ function renderAdmin() {
         '<option value="pertama"' + (st.atribusi === 'pertama' ? ' selected' : '') + '>Affiliate yang diklik pertama kali</option></select></label>' +
       '<label class="check"><input type="checkbox" name="auto_approve" ' + (st.auto_approve ? 'checked' : '') + '> Setujui penjualan otomatis (tanpa cek manual)</label>' +
       '<label>Google Client ID <span class="opt">(untuk tombol "Daftar/Masuk dengan Google", kosongkan untuk menonaktifkan)</span><input name="google_client_id" placeholder="xxxx.apps.googleusercontent.com" value="' + esc(st.google_client_id) + '"></label>' +
+      (function () {
+        var px = st.pixel || {}, sv = st.pixel_server || {};
+        var tok = function (nama, label, ada, ph) { return '<label>' + label + (ada ? '<span class="pxsrv">✓ tersimpan</span>' : '<span class="pxsrv no">belum diisi</span>') + '<input name="' + nama + '" type="password" autocomplete="new-password" placeholder="' + (ada ? 'kosongkan = tidak diubah · ketik - untuk menghapus' : ph) + '"></label>'; };
+        return '<div class="pxbox" style="margin-top:8px"><div class="lbl">📊 Pixel iklan & tracking</div>' +
+          '<p class="small muted" style="margin:-2px 0 12px">Kosongkan ID untuk tidak memasang pixel itu. Pixel tidak dipasang di panel admin, dashboard affiliate, dan halaman unduh.</p>' +
+          '<div class="grid2" style="gap:0 14px"><label>Meta Pixel ID<input name="meta_pixel_id" inputmode="numeric" placeholder="15–16 digit angka" value="' + esc(px.meta || '') + '"></label>' +
+          '<label>TikTok Pixel ID<input name="tiktok_pixel_id" placeholder="mis. C4ABCD…" value="' + esc(px.tiktok || '') + '"></label>' +
+          '<label>Google Analytics 4 (Measurement ID)<input name="ga4_id" placeholder="G-XXXXXXX" value="' + esc(px.ga4 || '') + '"></label>' +
+          '<label>Google Ads ID <span class="opt">(opsional)</span><input name="gads_id" placeholder="AW-XXXXXXXXX" value="' + esc(px.gads || '') + '"></label>' +
+          '<label>Label konversi Google Ads (Purchase)<input name="gads_label" placeholder="mis. AbC-D_efGhIj" value="' + esc(px.gads_label || '') + '"></label><div></div></div>' +
+          '<label class="check"><input type="checkbox" name="pixel_matching" ' + (px.matching !== false ? 'checked' : '') + '> Advanced matching / enhanced conversions (email & WA pembeli di-hash SHA-256 sebelum dikirim)</label>' +
+          '<label class="check"><input type="checkbox" name="pixel_notice" ' + (px.notice !== false ? 'checked' : '') + '> Tampilkan pemberitahuan cookie & pixel untuk pengunjung baru</label>' +
+          '<div class="lbl" style="margin-top:10px">🔒 Konversi dari server (Purchase saat pesanan Lunas)</div>' +
+          '<p class="small muted" style="margin:-2px 0 12px">Token disimpan di Apps Script (Script Properties), tidak di sheet dan tidak pernah dikirim ke web.</p>' +
+          '<div class="grid2" style="gap:0 14px">' + tok('meta_capi_token', 'Meta Conversions API — access token', sv.meta, 'EAAB…') +
+          '<label>Meta test event code <span class="opt">(opsional, untuk uji)</span><input name="meta_test_code" placeholder="TEST12345" value="' + esc(st.meta_test_code || '') + '"></label>' +
+          tok('tiktok_events_token', 'TikTok Events API — access token', sv.tiktok, 'token dari TikTok Events Manager') +
+          tok('ga4_api_secret', 'GA4 Measurement Protocol — API secret', sv.ga4, 'dari GA4 → Data streams') + '</div></div>';
+      })() +
       '<label>Email admin <span class="opt">(pisahkan dengan koma)</span><input name="admin_emails" value="' + esc(st.admin_emails) + '"></label>' +
       '<label>Email pengirim OTP <span class="opt">(alias, boleh lebih dari satu, pisahkan dengan koma)</span><input name="email_pengirim" placeholder="noreply@pintaslab.my.id, otp@pintaslab.my.id" value="' + esc(st.email_pengirim) + '"></label>' +
       (function () {
@@ -2323,6 +2599,7 @@ function renderAdmin() {
     e.preventDefault();
     if (galEdit.some(function (u) { return typeof u !== 'string'; })) return toast('Tunggu sampai semua gambar selesai diunggah.', true);
     var d = formData(fprod); d.tampil = !!fprod.tampil.checked; d.baru = !produkEdit.id; d.gambar = galEdit.slice();
+    d.event_mati = $$('[data-ev]', fprod).filter(function (c) { return !c.checked; }).map(function (c) { return c.dataset.ev; });
     d.flash_mulai = dariInputWIB(d.flash_mulai); d.flash_akhir = dariInputWIB(d.flash_akhir);
     d.varian = $$('#vrows tr').map(function (tr) {
       var o = { id: tr.dataset.vid }; $$('[data-k]', tr).forEach(function (i) { o[i.dataset.k] = i.type === 'checkbox' ? i.checked : i.value.trim(); }); return o;
@@ -2334,7 +2611,7 @@ function renderAdmin() {
     if (ok) { produkEdit = null; await routes.admin(true); }
   };
   var fman = $('#fman'); if (fman) fman.onsubmit = function (e) { e.preventDefault(); adminDo(Object.assign({ aksi: 'manual' }, formData(fman)), $('button', fman)); };
-  var fset = $('#fset'); if (fset) fset.onsubmit = function (e) { e.preventDefault(); var d = formData(fset); d.auto_approve = !!fset.auto_approve.checked; d.toko_bawaan = !!fset.toko_bawaan.checked; d.kode_unik = !!fset.kode_unik.checked; d.email_giliran = !!fset.email_giliran.checked; adminDo(Object.assign({ aksi: 'pengaturan' }, d), $('button', fset)); };
+  var fset = $('#fset'); if (fset) fset.onsubmit = function (e) { e.preventDefault(); var d = formData(fset); d.auto_approve = !!fset.auto_approve.checked; d.toko_bawaan = !!fset.toko_bawaan.checked; d.kode_unik = !!fset.kode_unik.checked; d.email_giliran = !!fset.email_giliran.checked; d.pixel_matching = !!fset.pixel_matching.checked; d.pixel_notice = !!fset.pixel_notice.checked; adminDo(Object.assign({ aksi: 'pengaturan' }, d), $('button', fset)); };
   var nk = $('#newkey'); if (nk) nk.onclick = function () { adminDo({ aksi: 'apiKeyBaru' }, nk, 'API key lama tidak akan berlaku lagi. Lanjutkan?'); };
 }
 
@@ -2458,6 +2735,8 @@ routes.produk = async function () {
     keGaleri = pasangGaleri(posisi);
   }
   gambar();
+  var oV = opsiTerpilih(x, vid) || {};
+  lacak('view', { produk: x, nilai: oV.harga_jual || x.harga_jual, harga: oV.harga_jual || x.harga_jual, varian: oV.nama || '' });
 };
 
 routes.pesan = async function () {
@@ -2466,6 +2745,8 @@ routes.pesan = async function () {
   if (!x) return go('toko');
   var r = refAktif(), vid = bagianRute(2).toUpperCase();
   if (x.varian && x.varian.length && !opsiTerpilih(x, vid)) vid = x.varian.slice().sort(function (a, b) { return a.harga_jual - b.harga_jual; })[0].id;
+  var oC = opsiTerpilih(x, vid) || {};
+  lacak('checkout', { produk: x, nilai: oC.harga_jual || x.harga_jual, harga: oC.harga_jual || x.harga_jual, varian: oC.nama || '' });
   app.innerHTML = '<a class="back" href="#/produk/' + esc(x.id) + '">← Kembali ke produk</a><h1>Form pesanan</h1><p class="sub">Isi data Anda. Konfirmasi dan pembayaran dilakukan lewat WhatsApp.</p>' +
     '<div class="checkout"><form class="card" id="fpesan" novalidate><div class="err hidden" id="err"></div>' +
       '<div id="vwrap">' + pilihVarianHtml(x, vid) + '</div>' +
@@ -2500,8 +2781,10 @@ routes.pesan = async function () {
     err.classList.add('hidden');
     await busy($('button.block', f), async function () {
       try {
-        var res = await api('buatPesanan', Object.assign(d, { produk: x.id, varian: vid, klik: r ? r.klik : '' }));
+        var res = await api('buatPesanan', Object.assign(d, { produk: x.id, varian: vid, klik: r ? r.klik : '', tracking: pxTracking() }));
         store.set('aff_last_order', res.pesanan.id);
+        try { await pxIdentitas(d.email, d.wa); } catch (e2) {}
+        lacak('lead', { produk: x, nilai: res.pesanan.total, harga: res.pesanan.harga, qty: res.pesanan.jumlah, nama: res.pesanan.nama_produk, order_id: res.pesanan.id, event_id: 'lead-' + res.pesanan.id });
         go('pesanan/' + res.pesanan.id);
       } catch (x2) { salah(x2.message); }
     });
@@ -2553,6 +2836,10 @@ routes.pesanan = async function () {
     '<div class="acts" style="justify-content:center;margin-top:16px"><button class="btn ghost" id="reload">↻ Perbarui status</button><a class="btn ghost" href="#/toko">Lihat produk lain</a></div>' +
     '<p class="tiny muted" style="margin-top:14px">Cek status kapan saja di menu <b>Cek pesanan</b> dengan nomor di atas.</p></div>';
   $('#reload').onclick = function () { routes.pesanan(); };
+  if (o.status === 'lunas' && !store.get('aff_px_beli_' + o.id)) {
+    var xP = cariProduk(o.produk);
+    if (xP) { store.set('aff_px_beli_' + o.id, '1'); lacak('purchase', { produk: xP, nilai: o.total, harga: o.harga, qty: o.jumlah, nama: o.nama_produk, order_id: o.id, event_id: o.id }); }
+  }
   var fu = $('#funlock'); if (fu) fu.onsubmit = async function (e) {
     e.preventDefault(); var ue = $('#uerr');
     await busy($('button', fu), async function () {
@@ -2586,8 +2873,9 @@ routes.trial = async function () {
     if (d.wa.replace(/\D/g, '').length < 9) return salah('Nomor WhatsApp tidak valid.');
     await busy($('button.block', f), async function () {
       try {
-        var res = await api('mulaiTrial', Object.assign(d, { produk: x.id, klik: r ? r.klik : '' }));
+        var res = await api('mulaiTrial', Object.assign(d, { produk: x.id, klik: r ? r.klik : '', tracking: pxTracking() }));
         store.set('aff_last_order', res.pesanan.id);
+        if (!res.lanjut) { try { await pxIdentitas(d.email, d.wa); } catch (e2) {} lacak('trial', { produk: x, nilai: 0, order_id: res.pesanan.id, event_id: 'trial-' + res.pesanan.id }); }
         if (res.lanjut) toast('Trial Anda untuk produk ini masih aktif.');
         location.hash = res.path;
       } catch (x2) { salah(x2.message); }
@@ -2670,6 +2958,7 @@ async function handleRef(ref, to, produkId) {
       history.replaceState(null, '', r.target.slice(location.origin.length));
       document.querySelector('header').classList.remove('hidden');
       simpanRef();
+      try { var tr = JSON.parse(store.get('aff_track') || 'null'); if (tr && r.pixel && (r.pixel.meta || r.pixel.tiktok)) { tr.pixel = r.pixel; store.set('aff_track', JSON.stringify(tr)); } } catch (e) {}
       if (DEMO) toast('Klik tercatat untuk ' + (r.kode || ref.toUpperCase()));
       return route();
     }
@@ -2709,6 +2998,7 @@ window.addEventListener('hashchange', route);
 
 (async function init() {
   if (DEMO) setupDemo();
+  pxSimpanKlikIklan();
   var q = new URLSearchParams(location.search);
   if (q.get('ref')) return handleRef(q.get('ref'), q.get('to'), q.get('p'));
   simpanRef();
