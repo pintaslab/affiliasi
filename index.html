@@ -1166,9 +1166,9 @@ function createCore(db, env) {
       var adaFile = {}; semuaProduk().forEach(function (x) { adaFile[x.id] = fileAman(x.link_unduh).length > 0 || semuaVarian(x.id).some(function (v) { return fileAman(v.link_unduh).length > 0; }); });
       var pesananAll = db.all('pesanan').sort(byTimeDesc).slice(0, 300).map(function (x) {
         return { id: x.id, waktu: x.waktu, produk: x.produk, nama_produk: x.nama_produk, harga: num(x.harga), jumlah: num(x.jumlah), total: num(x.total), kode_unik: num(x.kode_unik), total_bayar: num(x.total_bayar) || num(x.total), nama: x.nama, wa: x.wa, email: x.email, catatan: x.catatan, kode_affiliate: x.kode_affiliate, status: x.status,
-          akses: x.akses || '', akses_buka: num(x.akses_buka), akses_terakhir: num(x.akses_terakhir) || 0, trial_akhir: num(x.trial_akhir) || 0, link_unduh: x.akses ? urlUnduh(x) : '', ada_file: !!adaFile[up(x.produk)], konversi: String(x.konversi || '') };
+          akses: x.akses || '', akses_buka: num(x.akses_buka), akses_terakhir: num(x.akses_terakhir) || 0, trial_akhir: num(x.trial_akhir) || 0, link_unduh: x.akses ? urlUnduh(x) : '', ada_file: !!adaFile[up(x.produk)], konversi: String(x.konversi || ''), dilihat: !!x.dilihat };
       });
-      var total = { pesanan_baru: pesananAll.filter(function (x) { return x.status === 'baru'; }).length, affiliate: affs.length, aktif: affs.filter(function (a) { return a.status !== 'nonaktif'; }).length, klik: klik.length, penjualan: 0, omzet: 0, menunggu: 0, disetujui: 0, dibayar: 0 };
+      var total = { pesanan_baru: db.all('pesanan').filter(function (x) { return (x.status === 'baru' || x.status === 'trial') && !x.dilihat; }).length, affiliate: affs.length, aktif: affs.filter(function (a) { return a.status !== 'nonaktif'; }).length, klik: klik.length, penjualan: 0, omzet: 0, menunggu: 0, disetujui: 0, dibayar: 0 };
       affs.forEach(function (a) { ['penjualan', 'omzet', 'menunggu', 'disetujui', 'dibayar'].forEach(function (k) { total[k] += a.stats[k]; }); });
       var namaByKode = {}; affs.forEach(function (a) { namaByKode[up(a.kode)] = a.nama; });
       var produkAdmin = semuaProduk().map(function (x) {
@@ -1230,6 +1230,10 @@ function createCore(db, env) {
           db.all('banner').forEach(function (r) { db.remove('banner', r.id); });
           rowsB.forEach(function (r) { db.insert('banner', r); });
           return { pesan: rowsB.length ? 'Banner disimpan (' + rowsB.filter(function (r) { return r.tampil === 'ya'; }).length + ' tampil).' : 'Semua banner dihapus. Bagian banner tidak tampil di toko.' };
+        case 'tandaiDilihat':
+          var idsD = Array.isArray(p.ids) ? p.ids.map(String).slice(0, 300) : [], waktuD = String(env.now());
+          db.all('pesanan').forEach(function (o) { if (idsD.indexOf(String(o.id)) >= 0 && !o.dilihat) db.update('pesanan', o.id, { dilihat: waktuD }); });
+          return { pesan: 'Ditandai sudah dilihat.' };
         case 'rekening':
           var rk = Array.isArray(p.rekening) ? p.rekening : [];
           if (rk.length > MAKS_REKENING) fail('Maksimal ' + MAKS_REKENING + ' rekening.');
@@ -2400,6 +2404,48 @@ function ikatBanner() {
     bnEdit = null; adminDo({ aksi: 'banner', banner: list }, $('#bnsimpan'));
   };
 }
+// Tandai satu pesanan sudah dilihat (dipanggil saat detailnya dibuka); angka di menu Pesanan berkurang
+function tandaiDilihat(id) {
+  var x = adminData.pesanan.filter(function (o) { return String(o.id) === String(id); })[0];
+  if (!x || x.dilihat || !(x.status === 'baru' || x.status === 'trial')) return;
+  x.dilihat = true;
+  adminData.total.pesanan_baru = Math.max(0, (adminData.total.pesanan_baru || 0) - 1);
+  api('adminAction', { token: token(), aksi: 'tandaiDilihat', ids: [id] }).catch(function (e) { toast(e.message, true); });
+}
+function segarkanAngkaPesanan() {
+  var b = $('[data-tab=pesanan]'); if (!b) return;
+  var c = b.querySelector('.cnt'), n = adminData.total.pesanan_baru || 0;
+  if (!n) { if (c) c.remove(); } else if (c) c.textContent = n; else b.insertAdjacentHTML('beforeend', '<span class="cnt">' + n + '</span>');
+}
+// Pop-up detail pesanan: data lengkap + tombol aksi yang sama dengan tabel
+function bukaDetailPesanan(id) {
+  var x = adminData.pesanan.filter(function (o) { return String(o.id) === String(id); })[0]; if (!x) return;
+  tandaiDilihat(id); segarkanAngkaPesanan();
+  var st = STATUS_PESANAN[x.status] || [x.status, ''], waNo = String(x.wa || '').replace(/\D/g, '').replace(/^0/, '62');
+  var baris = function (k, v) { return '<div style="display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid var(--line)"><span class="muted">' + k + '</span><span style="text-align:right;word-break:break-word">' + v + '</span></div>'; };
+  var ov = document.createElement('div'); ov.className = 'modal'; ov.id = 'pdlg';
+  ov.innerHTML = '<div class="card" style="max-width:520px;width:100%;max-height:90vh;overflow:auto"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3 style="margin:0">Detail pesanan</h3><code>' + esc(x.id) + '</code></div>' +
+    '<div style="margin-top:10px">' + baris('Status', '<span class="badge ' + st[1] + '">' + st[0] + '</span>') + baris('Waktu', tgl(x.waktu)) +
+    baris('Pembeli', '<b>' + esc(x.nama) + '</b>') + baris('WhatsApp', '<a target="_blank" rel="noopener" href="https://wa.me/' + esc(waNo) + '">💬 ' + esc(x.wa) + '</a>') +
+    (x.email ? baris('Email', esc(x.email)) : '') + baris('Produk', esc(x.nama_produk) + ' × ' + x.jumlah) + baris('Harga', rp(x.total)) +
+    (x.kode_unik ? baris('Kode unik', String(x.kode_unik)) : '') + baris('Total pembayaran', '<b>' + rp(x.total_bayar || x.total) + '</b>') +
+    baris('Affiliate', x.kode_affiliate ? '<code>' + esc(x.kode_affiliate) + '</code>' : '–') + (x.catatan ? baris('Catatan', esc(x.catatan)) : '') +
+    (x.status === 'trial' ? baris('Trial', x.trial_akhir > sekarang() ? 'sisa ' + Math.ceil((x.trial_akhir - sekarang()) / 864e5) + ' hari' : '<b style="color:#b42318">berakhir</b>') : '') +
+    (x.akses ? baris('Akses unduh', 'dibuka ' + x.akses_buka + '×') : '') + (x.konversi ? baris('Konversi iklan', '📡 ' + esc(x.konversi)) : '') + '</div>' +
+    '<div class="acts" style="margin-top:16px;justify-content:flex-end;flex-wrap:wrap">' + aksiPesanan(x, waNo) + '</div>' +
+    '<div class="acts" style="margin-top:8px;justify-content:flex-end"><button class="btn ghost sm" id="pdtutup">Tutup</button></div></div>';
+  document.body.appendChild(ov);
+  var kunci = function (e) { if (e.key === 'Escape') tutup(); };
+  var tutup = function () { document.removeEventListener('keydown', kunci); ov.remove(); };
+  document.addEventListener('keydown', kunci);
+  ov.onclick = function (e) { if (e.target === ov) tutup(); };
+  ov.querySelector('#pdtutup').onclick = tutup;
+  $$('[data-ps]', ov).forEach(function (b) { b.onclick = function () {
+    var st2 = b.dataset.ps, pid = b.dataset.pid;
+    tutup();
+    adminDo({ aksi: 'pesanan', id: pid, status: st2 }, b, st2 === 'batal' ? 'Batalkan pesanan ' + pid + '? Komisi affiliate untuk pesanan ini juga dibatalkan.' : (st2 === 'lunas' ? 'Tandai pesanan ' + pid + ' LUNAS (pembayaran sudah diterima)?' : null));
+  }; });
+}
 var rekEdit = null;   // daftar rekening yang sedang diedit di Pengaturan
 function drawRek() {
   var el = $('#reked'); if (!el) return;
@@ -2429,7 +2475,7 @@ function drawRek() {
     rekEdit = null; adminDo({ aksi: 'rekening', rekening: list }, rs);
   };
 }
-var produkEdit = null, pesananFilter = 'baru';
+var produkEdit = null, pesananFilter = 'semua';
 var adminTab = 'ringkasan', adminData = null, affFilter = '', jualFilter = 'menunggu';
 routes.admin = async function (keepTab) {
   if (!adminData || !keepTab) loading('Memuat data admin…');
@@ -2509,7 +2555,7 @@ function renderAdmin() {
             (x.status === 'trial' ? '<div class="tiny muted">' + (x.trial_akhir > sekarang() ? 'sisa ' + Math.ceil((x.trial_akhir - sekarang()) / 864e5) + ' hari' : '<b style="color:#b42318">berakhir</b>') + '</div>' : '') +
             (x.akses && x.akses_buka ? '<div class="tiny muted">dibuka ' + x.akses_buka + '×</div>' : '') +
             (x.konversi ? '<div class="tiny" style="color:#16a34a" title="' + esc(x.konversi) + '">📡 konversi terkirim</div>' : '') + '</td>' +
-          '<td>' + aksiPesanan(x, waNo) + '</td></tr>';
+          '<td><div class="acts"><button class="btn ghost sm" data-pdet="' + esc(x.id) + '">Detail</button></div>' + aksiPesanan(x, waNo) + '</td></tr>';
       }).join('') || '<tr><td colspan="8">' + empty('🛒', 'Belum ada pesanan dengan status ini.') + '</td></tr>') + '</table></div></div>';
   } else if (adminTab === 'produk') {
     var pe = produkEdit;
@@ -2658,6 +2704,7 @@ function renderAdmin() {
 
   $('#refresh').onclick = function () { busy(this, function () { return routes.admin(true); }); };
   $$('[data-tab]').forEach(function (b) { b.onclick = function () { adminTab = b.dataset.tab; bnEdit = null; renderAdmin(); }; });
+  $$('[data-pdet]').forEach(function (b) { b.onclick = function () { bukaDetailPesanan(b.dataset.pdet); }; });
   ikatBanner();
   var aq = $('#affq'); if (aq) aq.oninput = function () { affFilter = aq.value; var pos = aq.selectionStart; renderAdmin(); var n = $('#affq'); n.focus(); n.setSelectionRange(pos, pos); };
   var jf = $('#jf'); if (jf) jf.onchange = function () { jualFilter = jf.value; renderAdmin(); };
